@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Employee Record Management System (ERMS v1.0)</title>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-2: #1e293b;
+      --border: #334155;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-dark: #0284c7;
+      --green: #22c55e;
+      --amber: #f59e0b;
+      --red: #ef4444;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      background: radial-gradient(circle at top right, #0f172a 0%, var(--bg) 60%);
+      color: var(--text);
+      min-height: 100vh;
+    }
+    header {
+      background: rgba(17, 24, 39, 0.9);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 16px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .brand h1 {
+      margin: 0;
+      font-size: 1.25rem;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .pill {
+      font-size: 0.72rem;
+      background: rgba(56, 189, 248, 0.15);
+      color: var(--accent);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+    .brand p {
+      margin: 3px 0 0 0;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+    .header-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    main {
+      max-width: 1240px;
+      margin: 22px auto;
+      padding: 0 18px 40px;
+    }
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+    }
+    .stat-label {
+      font-size: 0.8rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .stat-value {
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin-top: 6px;
+      color: var(--accent);
+    }
+    .layout {
+      display: grid;
+      grid-template-columns: 360px 1fr;
+      gap: 18px;
+      align-items: start;
+    }
+    @media (max-width: 960px) {
+      .layout { grid-template-columns: 1fr; }
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+      margin-bottom: 18px;
+    }
+    .card h2 {
+      margin: 0 0 14px 0;
+      font-size: 1.05rem;
+      color: var(--text);
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 8px;
+    }
+    .field {
+      margin-bottom: 11px;
+    }
+    label {
+      display: block;
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+    input, select {
+      width: 100%;
+      padding: 9px 11px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 0.92rem;
+      outline: none;
+    }
+    input:focus, select:focus {
+      border-color: var(--accent);
+    }
+    button {
+      cursor: pointer;
+      border: none;
+      border-radius: 7px;
+      padding: 9px 14px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      transition: opacity 0.15s, transform 0.05s;
+    }
+    button:active { transform: translateY(1px); }
+    .btn-primary { background: var(--accent-dark); color: #fff; }
+    .btn-primary:hover { background: #0369a1; }
+    .btn-secondary { background: var(--surface-2); color: var(--text); border: 1px solid var(--border); }
+    .btn-secondary:hover { border-color: var(--accent); }
+    .btn-success { background: #16a34a; color: #fff; }
+    .btn-danger { background: rgba(239, 68, 68, 0.18); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.4); padding: 5px 9px; font-size: 0.78rem; }
+    .btn-sm { padding: 5px 10px; font-size: 0.78rem; }
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+      align-items: center;
+    }
+    .toolbar input { flex: 1 1 200px; }
+    .toolbar select { width: auto; min-width: 150px; }
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+    }
+    th {
+      background: var(--surface-2);
+      color: var(--accent);
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+    td {
+      padding: 9px 12px;
+      border-bottom: 1px solid rgba(51, 65, 85, 0.55);
+      vertical-align: middle;
+    }
+    tr:hover td { background: rgba(56, 189, 248, 0.05); }
+    .mono { font-family: "Consolas", monospace; }
+    .toast {
+      padding: 10px 14px;
+      border-radius: 8px;
+      margin-bottom: 16px;
+      font-size: 0.9rem;
+      display: none;
+    }
+    .toast.show { display: block; }
+    .toast.ok { background: rgba(34, 197, 94, 0.16); border: 1px solid rgba(34, 197, 94, 0.45); color: #86efac; }
+    .toast.err { background: rgba(239, 68, 68, 0.16); border: 1px solid rgba(239, 68, 68, 0.45); color: #fca5a5; }
+    .detail-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin-top: 10px;
+      font-size: 0.88rem;
+    }
+    .detail-box p { margin: 4px 0; }
+    .history-list {
+      margin: 6px 0 0 0;
+      padding-left: 18px;
+      color: var(--muted);
+      font-size: 0.83rem;
+    }
+    a.link-btn {
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      padding: 8px 12px;
+      border-radius: 7px;
+      background: var(--surface-2);
+      color: var(--accent);
+      border: 1px solid var(--border);
+      font-size: 0.84rem;
+      font-weight: 600;
+    }
+    a.link-btn:hover { border-color: var(--accent); }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <h1>Employee Record Management System <span class="pill">ERMS v1.0</span></h1>
+      <p>Topic 6 Live Interactive Model &bull; Add, Display, Search by Employee ID &amp; Update Salary</p>
+    </div>
+    <div class="header-actions">
+      <button class="btn-secondary" id="seedBtn">Reset Sample Data</button>
+      <button class="btn-secondary" id="exportBtn">Export JSON</button>
+      <a class="link-btn" href="https://github.com/kiran-ap04/employee-record-management-system" target="_blank" rel="noopener">GitHub Repo</a>
+    </div>
+  </header>
+
+  <main>
+    <div id="toast" class="toast"></div>
+
+    <section class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-label">Total Employees</div>
+        <div class="stat-value" id="statCount">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Departments</div>
+        <div class="stat-value" id="statDepts">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Total Payroll</div>
+        <div class="stat-value" id="statPayroll">0.00</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Average Salary</div>
+        <div class="stat-value" id="statAvg">0.00</div>
+      </div>
+    </section>
+
+    <div class="layout">
+      <div>
+        <section class="card">
+          <h2>1. Add Employee Details</h2>
+          <form id="addForm">
+            <div class="field">
+              <label for="empId">Employee ID (e.g., EMP106)</label>
+              <input id="empId" required placeholder="EMP106" />
+            </div>
+            <div class="field">
+              <label for="empName">Full Name</label>
+              <input id="empName" required placeholder="Divya Menon" />
+            </div>
+            <div class="field">
+              <label for="empDept">Department</label>
+              <input id="empDept" required placeholder="Engineering" />
+            </div>
+            <div class="field">
+              <label for="empDesig">Designation</label>
+              <input id="empDesig" required placeholder="QA Automation Lead" />
+            </div>
+            <div class="field">
+              <label for="empSalary">Salary (INR)</label>
+              <input id="empSalary" type="number" step="0.01" min="1" required placeholder="84000" />
+            </div>
+            <div class="field">
+              <label for="empEmail">Email Address</label>
+              <input id="empEmail" type="email" required placeholder="divya.menon@company.com" />
+            </div>
+            <button type="submit" class="btn-primary" style="width:100%;">Add Employee Record</button>
+          </form>
+        </section>
+
+        <section class="card">
+          <h2>3. Search by Employee ID</h2>
+          <div style="display:flex;gap:8px;">
+            <input id="searchIdInput" placeholder="Enter ID (e.g., EMP103)" />
+            <button type="button" class="btn-primary" id="searchIdBtn">Search</button>
+          </div>
+          <div id="searchResult"></div>
+        </section>
+
+        <section class="card">
+          <h2>4. Update Employee Salary</h2>
+          <form id="salaryForm">
+            <div class="field">
+              <label for="updId">Employee ID</label>
+              <input id="updId" required placeholder="EMP103" />
+            </div>
+            <div class="field">
+              <label for="updSalary">New Salary (INR)</label>
+              <input id="updSalary" type="number" step="0.01" min="1" required placeholder="96500" />
+            </div>
+            <div class="field">
+              <label for="updReason">Revision Reason</label>
+              <input id="updReason" placeholder="Annual performance revision" />
+            </div>
+            <button type="submit" class="btn-success" style="width:100%;">Update Salary &amp; Log Audit</button>
+          </form>
+        </section>
+      </div>
+
+      <div>
+        <section class="card">
+          <h2>2. Employee Records Directory</h2>
+          <div class="toolbar">
+            <input id="filterQuery" placeholder="Filter by ID, name, or designation..." />
+            <select id="deptFilter">
+              <option value="">All Departments</option>
+            </select>
+            <select id="sortBy">
+              <option value="emp_id">Sort: Employee ID</option>
+              <option value="name">Sort: Name</option>
+              <option value="department">Sort: Department</option>
+              <option value="salary">Sort: Highest Salary</option>
+            </select>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Name</th>
+                  <th>Department</th>
+                  <th>Designation</th>
+                  <th>Salary (INR)</th>
+                  <th>Email</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="recordsBody"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="card">
+          <h2>5. Department Payroll Summary</h2>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Department</th>
+                  <th>Headcount</th>
+                  <th>Total Payroll (INR)</th>
+                  <th>Average Salary (INR)</th>
+                </tr>
+              </thead>
+              <tbody id="deptBody"></tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    const STORAGE_KEY = "erms_records_v1";
+    const EMP_ID_RE = /^[A-Za-z0-9_-]{2,20}$/;
+    const EMAIL_RE = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
+
+    const SAMPLE_DATA = [
+      { emp_id: "EMP101", name: "Aarav Sharma", department: "Engineering", designation: "Senior Software Engineer", salary: 95000, email: "aarav.sharma@company.com" },
+      { emp_id: "EMP102", name: "Meera Krishnan", department: "Finance", designation: "Financial Analyst", salary: 72000, email: "meera.krishnan@company.com" },
+      { emp_id: "EMP103", name: "Vikram Desai", department: "Engineering", designation: "DevOps Engineer", salary: 88000, email: "vikram.desai@company.com" },
+      { emp_id: "EMP104", name: "Neha Verma", department: "Human Resources", designation: "HR Specialist", salary: 64000, email: "neha.verma@company.com" },
+      { emp_id: "EMP105", name: "Karthik Nair", department: "Product", designation: "Product Manager", salary: 105000, email: "karthik.nair@company.com" }
+    ];
+
+    function nowUtc() {
+      return new Date().toISOString().replace("T", " ").slice(0, 19) + " UTC";
+    }
+
+    function fmtMoney(n) {
+      return Number(n).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
+
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+    }
+
+    function seedRecords() {
+      const ts = nowUtc();
+      const seeded = SAMPLE_DATA.map(e => ({ ...e, created_at: ts, updated_at: ts, salary_history: [] }));
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(seeded));
+      return seeded;
+    }
+
+    function loadRecords() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return seedRecords();
+        const parsed = JSON.parse(raw);
+        return Array.isArray(parsed) && parsed.length ? parsed : seedRecords();
+      } catch {
+        return seedRecords();
+      }
+    }
+
+    let records = loadRecords();
+
+    function saveRecords() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(records));
+    }
+
+    function showToast(msg, ok = true) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.className = "toast show " + (ok ? "ok" : "err");
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => { el.className = "toast"; }, 4500);
+    }
+
+    function renderDetail(emp) {
+      const box = document.getElementById("searchResult");
+      if (!emp) {
+        box.innerHTML = '<div class="detail-box" style="color:#fca5a5;">No employee found for that ID.</div>';
+        return;
+      }
+      const hist = emp.salary_history && emp.salary_history.length
+        ? "<ul class='history-list'>" + emp.salary_history.map(h =>
+            `<li>${fmtMoney(h.previous_salary)} &rarr; ${fmtMoney(h.new_salary)} (${escapeHtml(h.changed_at)}) — ${escapeHtml(h.reason)}</li>`
+          ).join("") + "</ul>"
+        : "<p style='color:var(--muted);margin-top:4px;'>No salary revisions recorded yet.</p>";
+      box.innerHTML = `
+        <div class="detail-box">
+          <p><strong>ID:</strong> <span class="mono">${escapeHtml(emp.emp_id)}</span></p>
+          <p><strong>Name:</strong> ${escapeHtml(emp.name)}</p>
+          <p><strong>Department:</strong> ${escapeHtml(emp.department)} &bull; ${escapeHtml(emp.designation)}</p>
+          <p><strong>Current Salary:</strong> ${fmtMoney(emp.salary)} INR</p>
+          <p><strong>Email:</strong> ${escapeHtml(emp.email)}</p>
+          <p><strong>Updated:</strong> ${escapeHtml(emp.updated_at)}</p>
+          <p><strong>Salary History:</strong></p>
+          ${hist}
+        </div>`;
+    }
+
+    function renderAll() {
+      const q = document.getElementById("filterQuery").value.trim().toLowerCase();
+      const deptVal = document.getElementById("deptFilter").value;
+      const sortBy = document.getElementById("sortBy").value;
+
+      // Update department filter options
+      const depts = [...new Set(records.map(r => r.department))].sort();
+      const deptSelect = document.getElementById("deptFilter");
+      deptSelect.innerHTML = '<option value="">All Departments</option>' +
+        depts.map(d => `<option value="${escapeHtml(d)}" ${d === deptVal ? "selected" : ""}>${escapeHtml(d)}</option>`).join("");
+
+      // Filter & sort
+      let view = records.filter(r => {
+        if (deptVal && r.department !== deptVal) return false;
+        if (!q) return true;
+        return r.emp_id.toLowerCase().includes(q) ||
+               r.name.toLowerCase().includes(q) ||
+               r.designation.toLowerCase().includes(q);
+      });
+
+      const sorters = {
+        emp_id: (a, b) => a.emp_id.localeCompare(b.emp_id),
+        name: (a, b) => a.name.localeCompare(b.name),
+        department: (a, b) => a.department.localeCompare(b.department) || a.emp_id.localeCompare(b.emp_id),
+        salary: (a, b) => b.salary - a.salary,
+      };
+      view.sort(sorters[sortBy] || sorters.emp_id);
+
+      const tbody = document.getElementById("recordsBody");
+      tbody.innerHTML = view.length ? view.map(r => `
+        <tr>
+          <td class="mono">${escapeHtml(r.emp_id)}</td>
+          <td>${escapeHtml(r.name)}</td>
+          <td>${escapeHtml(r.department)}</td>
+          <td>${escapeHtml(r.designation)}</td>
+          <td class="mono">${fmtMoney(r.salary)}</td>
+          <td>${escapeHtml(r.email)}</td>
+          <td style="white-space:nowrap;">
+            <button class="btn-secondary btn-sm" onclick="inspectEmp('${escapeHtml(r.emp_id)}')">Inspect</button>
+            <button class="btn-danger" onclick="deleteEmp('${escapeHtml(r.emp_id)}')">Delete</button>
+          </td>
+        </tr>`).join("") : '<tr><td colspan="7" style="text-align:center;color:var(--muted);padding:18px;">No matching employee records.</td></tr>';
+
+      // Stats & department summary
+      const totalPayroll = records.reduce((s, r) => s + r.salary, 0);
+      document.getElementById("statCount").textContent = records.length;
+      document.getElementById("statDepts").textContent = depts.length;
+      document.getElementById("statPayroll").textContent = fmtMoney(totalPayroll);
+      document.getElementById("statAvg").textContent = records.length ? fmtMoney(totalPayroll / records.length) : "0.00";
+
+      const deptMap = {};
+      for (const r of records) {
+        if (!deptMap[r.department]) deptMap[r.department] = [];
+        deptMap[r.department].push(r.salary);
+      }
+      document.getElementById("deptBody").innerHTML = Object.keys(deptMap).sort().map(d => {
+        const list = deptMap[d];
+        const sum = list.reduce((a, b) => a + b, 0);
+        return `<tr>
+          <td>${escapeHtml(d)}</td>
+          <td class="mono">${list.length}</td>
+          <td class="mono">${fmtMoney(sum)}</td>
+          <td class="mono">${fmtMoney(sum / list.length)}</td>
+        </tr>`;
+      }).join("");
+    }
+
+    window.inspectEmp = function(empId) {
+      const emp = records.find(r => r.emp_id === empId);
+      document.getElementById("searchIdInput").value = empId;
+      document.getElementById("updId").value = empId;
+      renderDetail(emp);
+    };
+
+    window.deleteEmp = function(empId) {
+      records = records.filter(r => r.emp_id !== empId);
+      saveRecords();
+      renderAll();
+      showToast(`Deleted employee ${empId}.`);
+    };
+
+    document.getElementById("addForm").addEventListener("submit", e => {
+      e.preventDefault();
+      const emp_id = document.getElementById("empId").value.trim().toUpperCase();
+      const name = document.getElementById("empName").value.trim();
+      const department = document.getElementById("empDept").value.trim();
+      const designation = document.getElementById("empDesig").value.trim();
+      const salary = Math.round(parseFloat(document.getElementById("empSalary").value) * 100) / 100;
+      const email = document.getElementById("empEmail").value.trim().toLowerCase();
+
+      if (!EMP_ID_RE.test(emp_id)) return showToast("Employee ID must be 2-20 characters (letters, digits, '-' or '_').", false);
+      if (records.some(r => r.emp_id === emp_id)) return showToast(`Employee ID '${emp_id}' already exists.`, false);
+      if (!name || !department || !designation) return showToast("Name, department, and designation are required.", false);
+      if (!(salary > 0)) return showToast("Salary must be greater than zero.", false);
+      if (!EMAIL_RE.test(email)) return showToast(`Invalid email address: '${email}'.`, false);
+
+      const ts = nowUtc();
+      const emp = { emp_id, name, department, designation, salary, email, created_at: ts, updated_at: ts, salary_history: [] };
+      records.push(emp);
+      saveRecords();
+      renderAll();
+      renderDetail(emp);
+      e.target.reset();
+      showToast(`Added employee '${name}' (${emp_id}).`);
+    });
+
+    document.getElementById("searchIdBtn").addEventListener("click", () => {
+      const id = document.getElementById("searchIdInput").value.trim().toUpperCase();
+      const emp = records.find(r => r.emp_id === id) || null;
+      renderDetail(emp);
+      if (emp) document.getElementById("updId").value = emp.emp_id;
+    });
+
+    document.getElementById("salaryForm").addEventListener("submit", e => {
+      e.preventDefault();
+      const id = document.getElementById("updId").value.trim().toUpperCase();
+      const newSal = Math.round(parseFloat(document.getElementById("updSalary").value) * 100) / 100;
+      const reason = document.getElementById("updReason").value.trim() || "Annual performance revision";
+
+      const emp = records.find(r => r.emp_id === id);
+      if (!emp) return showToast(`No employee found with ID '${id}'.`, false);
+      if (!(newSal > 0)) return showToast("New salary must be greater than zero.", false);
+
+      const ts = nowUtc();
+      emp.salary_history.push({ previous_salary: emp.salary, new_salary: newSal, changed_at: ts, reason });
+      emp.salary = newSal;
+      emp.updated_at = ts;
+      saveRecords();
+      renderAll();
+      renderDetail(emp);
+      e.target.reset();
+      showToast(`Updated salary for ${emp.emp_id} (${emp.name}) to ${fmtMoney(newSal)}.`);
+    });
+
+    document.getElementById("filterQuery").addEventListener("input", renderAll);
+    document.getElementById("deptFilter").addEventListener("change", renderAll);
+    document.getElementById("sortBy").addEventListener("change", renderAll);
+
+    document.getElementById("seedBtn").addEventListener("click", () => {
+      records = seedRecords();
+      document.getElementById("searchResult").innerHTML = "";
+      renderAll();
+      showToast("Reset to 5 sample employee records.");
+    });
+
+    document.getElementById("exportBtn").addEventListener("click", () => {
+      const blob = new Blob([JSON.stringify({ count: records.length, employees: records }, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "employees.json";
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    renderAll();
+  </script>
+</body>
+</html>

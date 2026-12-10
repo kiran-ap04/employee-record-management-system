@@ -1,6 +1,9 @@
 # Employee Record Management System
 
-A command-line application built in Python for managing employee records, supporting adding employee details, displaying formatted records, searching by Employee ID, updating salaries with audit history, and viewing department-level payroll summaries.
+A command-line application built in Python for managing employee records, supporting adding employee details, displaying formatted records, searching by Employee ID, updating salaries with audit history, and viewing department-level payroll summaries — plus a live browser-based interactive model hosted on GitHub Pages.
+
+- **Live Working Web Demo:** https://kiran-ap04.github.io/employee-record-management-system/
+- **Project Report (PDF):** [report/Employee_Record_Management_System_Report.pdf](./report/Employee_Record_Management_System_Report.pdf)
 
 ## Features
 
