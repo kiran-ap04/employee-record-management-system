@@ -6,17 +6,20 @@
   <title>VertexHR — Employee Record Management System (ERMS)</title>
   <style>
     :root {
-      --bg: #070d1a;
-      --surface: #0f172a;
-      --surface-2: #162033;
+      --bg: #050816;
+      --surface: rgba(15, 23, 42, 0.78);
+      --surface-solid: #0f172a;
+      --surface-2: rgba(22, 32, 51, 0.85);
       --surface-3: #1e293b;
-      --border: #283548;
+      --border: rgba(148, 163, 184, 0.2);
       --text: #f8fafc;
       --muted: #94a3b8;
-      --primary: #0ea5e9;
-      --primary-hover: #0284c7;
+      --cyan: #06b6d4;
+      --sky: #38bdf8;
       --indigo: #6366f1;
-      --green: #22c55e;
+      --violet: #a855f7;
+      --pink: #ec4899;
+      --emerald: #10b981;
       --amber: #f59e0b;
       --red: #ef4444;
     }
@@ -29,17 +32,87 @@
       color: var(--text);
       min-height: 100vh;
       line-height: 1.5;
+      overflow-x: hidden;
+      position: relative;
     }
     a { color: inherit; text-decoration: none; }
+
+    /* Animated Ambient Aurora Background */
+    .aurora-bg {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      overflow: hidden;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 12% 18%, rgba(56, 189, 248, 0.14), transparent 42%),
+        radial-gradient(circle at 88% 12%, rgba(168, 85, 247, 0.16), transparent 40%),
+        radial-gradient(circle at 76% 85%, rgba(236, 72, 153, 0.12), transparent 42%),
+        radial-gradient(circle at 18% 82%, rgba(16, 185, 129, 0.11), transparent 40%);
+    }
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(75px);
+      opacity: 0.42;
+      animation: floatOrb 18s ease-in-out infinite alternate;
+    }
+    .orb-1 { width: 380px; height: 380px; background: #0ea5e9; top: -90px; left: -70px; animation-duration: 16s; }
+    .orb-2 { width: 420px; height: 420px; background: #9333ea; top: 18%; right: -120px; animation-duration: 21s; animation-delay: -4s; }
+    .orb-3 { width: 340px; height: 340px; background: #ec4899; bottom: -100px; left: 28%; animation-duration: 19s; animation-delay: -8s; }
+    .orb-4 { width: 300px; height: 300px; background: #10b981; bottom: 12%; right: 18%; animation-duration: 23s; animation-delay: -3s; }
+
+    .grid-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background-image:
+        linear-gradient(rgba(148, 163, 184, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(148, 163, 184, 0.04) 1px, transparent 1px);
+      background-size: 46px 46px;
+      mask-image: radial-gradient(circle at center, black 35%, transparent 90%);
+    }
+
+    @keyframes floatOrb {
+      0%   { transform: translate(0, 0) scale(1); }
+      50%  { transform: translate(35px, 28px) scale(1.08); }
+      100% { transform: translate(-25px, 45px) scale(0.95); }
+    }
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(14px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes gradientShift {
+      0%   { background-position: 0% 50%; }
+      50%  { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+    @keyframes pulseRing {
+      0%   { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.65); }
+      70%  { transform: scale(1); box-shadow: 0 0 0 8px rgba(34, 197, 94, 0); }
+      100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(34, 197, 94, 0); }
+    }
+    @keyframes dashFlow {
+      to { stroke-dashoffset: -48; }
+    }
+    @keyframes floatGentle {
+      0%, 100% { transform: translateY(0px); }
+      50%      { transform: translateY(-6px); }
+    }
+    @keyframes shimmerBar {
+      0%   { background-position: -200% 0; }
+      100% { background-position: 200% 0; }
+    }
 
     /* Top Navigation */
     .navbar {
       position: sticky;
       top: 0;
       z-index: 50;
-      background: rgba(7, 13, 26, 0.88);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--border);
+      background: rgba(5, 8, 22, 0.78);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(148, 163, 184, 0.16);
     }
     .nav-inner {
       max-width: 1280px;
@@ -58,21 +131,26 @@
       cursor: pointer;
     }
     .logo-mark {
-      width: 36px;
-      height: 36px;
-      border-radius: 9px;
-      background: linear-gradient(135deg, var(--primary), var(--indigo));
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      background: linear-gradient(135deg, #06b6d4, #6366f1, #ec4899);
+      background-size: 200% 200%;
+      animation: gradientShift 6s ease infinite;
       display: grid;
       place-items: center;
       font-weight: 800;
       font-size: 1rem;
       color: #fff;
-      box-shadow: 0 4px 14px rgba(14, 165, 233, 0.35);
+      box-shadow: 0 6px 20px rgba(99, 102, 241, 0.45);
     }
     .brand-name {
-      font-weight: 700;
-      font-size: 1.08rem;
+      font-weight: 800;
+      font-size: 1.12rem;
       letter-spacing: -0.01em;
+      background: linear-gradient(90deg, #f8fafc, #7dd3fc);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
     }
     .brand-sub {
       font-size: 0.72rem;
@@ -91,57 +169,62 @@
       color: var(--muted);
       border: 1px solid transparent;
       padding: 8px 14px;
-      border-radius: 8px;
+      border-radius: 9px;
       font-size: 0.9rem;
       font-weight: 600;
       cursor: pointer;
-      transition: all 0.15s;
+      transition: all 0.2s;
     }
-    .nav-btn:hover { color: var(--text); background: var(--surface-2); }
+    .nav-btn:hover { color: var(--text); background: rgba(255, 255, 255, 0.06); }
     .nav-btn.active {
       color: #38bdf8;
-      background: rgba(14, 165, 233, 0.12);
-      border-color: rgba(14, 165, 233, 0.3);
+      background: linear-gradient(135deg, rgba(14, 165, 233, 0.16), rgba(99, 102, 241, 0.16));
+      border-color: rgba(56, 189, 248, 0.38);
     }
     .nav-cta {
-      background: linear-gradient(135deg, var(--primary), var(--primary-hover));
+      background: linear-gradient(135deg, #06b6d4, #6366f1, #ec4899);
+      background-size: 200% 200%;
+      animation: gradientShift 5s ease infinite;
       color: #fff;
       border: none;
-      padding: 8px 16px;
-      border-radius: 8px;
+      padding: 9px 17px;
+      border-radius: 9px;
       font-size: 0.88rem;
-      font-weight: 600;
+      font-weight: 700;
       cursor: pointer;
+      box-shadow: 0 4px 16px rgba(99, 102, 241, 0.35);
+      transition: transform 0.15s;
     }
-    .nav-cta:hover { filter: brightness(1.08); }
+    .nav-cta:hover { transform: translateY(-1px); filter: brightness(1.08); }
     .user-chip {
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      padding: 5px 12px;
+      background: rgba(30, 41, 59, 0.85);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      padding: 6px 13px;
       border-radius: 999px;
       font-size: 0.83rem;
       color: var(--text);
     }
     .dot-online {
-      width: 8px;
-      height: 8px;
+      width: 9px;
+      height: 9px;
       border-radius: 50%;
-      background: var(--green);
+      background: #22c55e;
       display: inline-block;
+      animation: pulseRing 2s infinite;
     }
 
     /* Views */
     .view { display: none; }
-    .view.active { display: block; }
+    .view.active { display: block; animation: fadeSlideUp 0.35s ease; }
 
     /* Shared Buttons & Forms */
     .btn {
       cursor: pointer;
-      border-radius: 8px;
-      padding: 10px 16px;
+      border-radius: 9px;
+      padding: 10px 17px;
       font-size: 0.9rem;
       font-weight: 600;
       border: 1px solid transparent;
@@ -149,27 +232,50 @@
       align-items: center;
       justify-content: center;
       gap: 8px;
-      transition: all 0.15s;
+      transition: all 0.2s;
     }
-    .btn-primary { background: linear-gradient(135deg, var(--primary), var(--primary-hover)); color: #fff; }
-    .btn-primary:hover { filter: brightness(1.08); }
-    .btn-outline { background: var(--surface-2); color: var(--text); border-color: var(--border); }
-    .btn-outline:hover { border-color: var(--primary); }
-    .btn-success { background: #16a34a; color: #fff; }
-    .btn-success:hover { background: #15803d; }
+    .btn:active { transform: translateY(1px); }
+    .btn-primary {
+      background: linear-gradient(135deg, #0ea5e9, #6366f1);
+      color: #fff;
+      box-shadow: 0 6px 18px rgba(14, 165, 233, 0.3);
+    }
+    .btn-primary:hover { transform: translateY(-1px); box-shadow: 0 8px 24px rgba(99, 102, 241, 0.42); }
+    .btn-colorful {
+      background: linear-gradient(135deg, #06b6d4, #6366f1, #ec4899);
+      background-size: 200% 200%;
+      animation: gradientShift 5s ease infinite;
+      color: #fff;
+      box-shadow: 0 8px 24px rgba(236, 72, 153, 0.3);
+    }
+    .btn-colorful:hover { transform: translateY(-2px); filter: brightness(1.08); }
+    .btn-outline {
+      background: rgba(22, 32, 51, 0.75);
+      color: var(--text);
+      border-color: var(--border);
+      backdrop-filter: blur(8px);
+    }
+    .btn-outline:hover { border-color: var(--sky); transform: translateY(-1px); }
+    .btn-success {
+      background: linear-gradient(135deg, #10b981, #059669);
+      color: #fff;
+      box-shadow: 0 6px 16px rgba(16, 185, 129, 0.3);
+    }
+    .btn-success:hover { transform: translateY(-1px); filter: brightness(1.07); }
     .btn-danger {
-      background: rgba(239, 68, 68, 0.15);
-      color: #fca5a5;
-      border-color: rgba(239, 68, 68, 0.35);
+      background: rgba(239, 68, 68, 0.16);
+      color: #fda4af;
+      border-color: rgba(244, 63, 94, 0.4);
       padding: 5px 10px;
       font-size: 0.78rem;
     }
+    .btn-danger:hover { background: rgba(239, 68, 68, 0.28); }
     .btn-sm { padding: 5px 10px; font-size: 0.78rem; }
 
     label {
       display: block;
       font-size: 0.82rem;
-      color: var(--muted);
+      color: #cbd5e1;
       margin-bottom: 5px;
       font-weight: 500;
     }
@@ -178,12 +284,16 @@
       padding: 10px 12px;
       border-radius: 8px;
       border: 1px solid var(--border);
-      background: var(--surface-2);
+      background: rgba(15, 23, 42, 0.85);
       color: var(--text);
       font-size: 0.92rem;
       outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
     }
-    input:focus, select:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.15); }
+    input:focus, select:focus {
+      border-color: var(--sky);
+      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.2);
+    }
     .field { margin-bottom: 12px; }
 
     .toast {
@@ -192,57 +302,60 @@
       right: 22px;
       z-index: 100;
       padding: 12px 18px;
-      border-radius: 10px;
+      border-radius: 12px;
       font-size: 0.9rem;
       font-weight: 600;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
       display: none;
       max-width: 420px;
+      animation: fadeSlideUp 0.25s ease;
     }
     .toast.show { display: block; }
-    .toast.ok { background: #052e16; border: 1px solid #22c55e; color: #86efac; }
-    .toast.err { background: #450a0a; border: 1px solid #ef4444; color: #fca5a5; }
+    .toast.ok { background: linear-gradient(135deg, #064e3b, #065f46); border: 1px solid #34d399; color: #a7f3d0; }
+    .toast.err { background: linear-gradient(135deg, #450a0a, #7f1d1d); border: 1px solid #f87171; color: #fecaca; }
 
     /* ================= HOME VIEW ================= */
     .hero {
       max-width: 1280px;
       margin: 0 auto;
-      padding: 64px 24px 48px;
+      padding: 54px 24px 40px;
       display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
-      gap: 40px;
+      grid-template-columns: 1.12fr 0.88fr;
+      gap: 38px;
       align-items: center;
     }
-    @media (max-width: 920px) {
-      .hero { grid-template-columns: 1fr; padding-top: 38px; }
+    @media (max-width: 940px) {
+      .hero { grid-template-columns: 1fr; padding-top: 32px; }
     }
     .hero-badge {
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      background: rgba(14, 165, 233, 0.12);
-      border: 1px solid rgba(14, 165, 233, 0.35);
-      color: #38bdf8;
-      padding: 5px 13px;
+      background: linear-gradient(135deg, rgba(14, 165, 233, 0.16), rgba(168, 85, 247, 0.16));
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      color: #7dd3fc;
+      padding: 6px 14px;
       border-radius: 999px;
       font-size: 0.8rem;
       font-weight: 600;
       margin-bottom: 16px;
     }
     .hero h1 {
-      font-size: clamp(2rem, 3.8vw, 3.1rem);
+      font-size: clamp(2.1rem, 3.9vw, 3.2rem);
       line-height: 1.12;
       margin: 0 0 16px 0;
       letter-spacing: -0.02em;
     }
     .hero h1 span {
-      background: linear-gradient(90deg, #38bdf8, #818cf8);
+      background: linear-gradient(90deg, #38bdf8, #a855f7, #ec4899, #38bdf8);
+      background-size: 220% auto;
+      animation: gradientShift 5s linear infinite;
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
     .hero p {
-      color: var(--muted);
-      font-size: 1.05rem;
+      color: #cbd5e1;
+      font-size: 1.04rem;
       max-width: 580px;
       margin: 0 0 26px 0;
     }
@@ -250,7 +363,7 @@
       display: flex;
       gap: 12px;
       flex-wrap: wrap;
-      margin-bottom: 30px;
+      margin-bottom: 28px;
     }
     .trust-row {
       display: flex;
@@ -259,63 +372,82 @@
       border-top: 1px solid var(--border);
       padding-top: 20px;
     }
-    .trust-item strong { display: block; font-size: 1.25rem; color: var(--text); }
-    .trust-item span { font-size: 0.8rem; color: var(--muted); }
+    .trust-item strong {
+      display: block;
+      font-size: 1.35rem;
+      background: linear-gradient(90deg, #38bdf8, #34d399);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .trust-item span { font-size: 0.82rem; color: var(--muted); }
 
     .hero-preview {
-      background: linear-gradient(180deg, var(--surface-2), var(--surface));
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 22px;
-      box-shadow: 0 24px 55px rgba(0, 0, 0, 0.45);
+      background: linear-gradient(160deg, rgba(22, 32, 51, 0.9), rgba(15, 23, 42, 0.9));
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      border-radius: 18px;
+      padding: 20px;
+      box-shadow: 0 24px 60px rgba(14, 165, 233, 0.16), 0 0 0 1px rgba(168, 85, 247, 0.15);
+      animation: floatGentle 6s ease-in-out infinite;
     }
     .preview-head {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
       font-size: 0.82rem;
-      color: var(--muted);
+      color: #cbd5e1;
+    }
+    .network-svg-wrap {
+      background: rgba(7, 13, 26, 0.65);
+      border: 1px solid rgba(148, 163, 184, 0.16);
+      border-radius: 12px;
+      padding: 8px;
+      margin-bottom: 14px;
+    }
+    .flow-line {
+      stroke-dasharray: 6 6;
+      animation: dashFlow 2.2s linear infinite;
     }
     .preview-kpis {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 10px;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
     .pkpi {
-      background: var(--surface);
+      background: rgba(15, 23, 42, 0.85);
       border: 1px solid var(--border);
       border-radius: 10px;
-      padding: 12px;
+      padding: 11px 13px;
     }
     .pkpi small { color: var(--muted); font-size: 0.74rem; display: block; }
     .pkpi strong { font-size: 1.2rem; color: #38bdf8; }
     .preview-list {
-      background: var(--surface);
+      background: rgba(15, 23, 42, 0.85);
       border: 1px solid var(--border);
       border-radius: 10px;
-      padding: 10px 12px;
+      padding: 8px 12px;
       font-size: 0.83rem;
     }
     .preview-row {
       display: flex;
       justify-content: space-between;
       padding: 7px 0;
-      border-bottom: 1px solid rgba(40, 53, 72, 0.7);
+      border-bottom: 1px solid rgba(40, 53, 72, 0.65);
     }
     .preview-row:last-child { border-bottom: none; }
 
     .section {
       max-width: 1280px;
       margin: 0 auto;
-      padding: 34px 24px 56px;
+      padding: 28px 24px 56px;
     }
     .section-title {
       text-align: center;
       margin-bottom: 28px;
     }
-    .section-title h2 { font-size: 1.7rem; margin: 0 0 8px 0; }
+    .section-title h2 { font-size: 1.75rem; margin: 0 0 8px 0; }
     .section-title p { color: var(--muted); margin: 0; }
     .features-grid {
       display: grid;
@@ -324,22 +456,36 @@
     }
     .feature-card {
       background: var(--surface);
+      backdrop-filter: blur(12px);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 20px;
+      border-radius: 14px;
+      padding: 22px;
+      transition: transform 0.22s, border-color 0.22s, box-shadow 0.22s;
+      position: relative;
+      overflow: hidden;
+    }
+    .feature-card:hover {
+      transform: translateY(-5px);
+      border-color: rgba(56, 189, 248, 0.5);
+      box-shadow: 0 16px 36px rgba(14, 165, 233, 0.18);
     }
     .feature-icon {
-      width: 38px;
-      height: 38px;
-      border-radius: 9px;
-      background: rgba(14, 165, 233, 0.14);
-      color: #38bdf8;
+      width: 42px;
+      height: 42px;
+      border-radius: 11px;
       display: grid;
       place-items: center;
-      font-weight: 700;
-      margin-bottom: 12px;
+      font-weight: 800;
+      color: #fff;
+      margin-bottom: 14px;
+      font-size: 0.95rem;
     }
-    .feature-card h3 { margin: 0 0 6px 0; font-size: 1.02rem; }
+    .fi-1 { background: linear-gradient(135deg, #06b6d4, #2563eb); box-shadow: 0 6px 16px rgba(6, 182, 212, 0.35); }
+    .fi-2 { background: linear-gradient(135deg, #8b5cf6, #ec4899); box-shadow: 0 6px 16px rgba(168, 85, 247, 0.35); }
+    .fi-3 { background: linear-gradient(135deg, #10b981, #06b6d4); box-shadow: 0 6px 16px rgba(16, 185, 129, 0.35); }
+    .fi-4 { background: linear-gradient(135deg, #f59e0b, #ef4444); box-shadow: 0 6px 16px rgba(245, 158, 11, 0.35); }
+
+    .feature-card h3 { margin: 0 0 6px 0; font-size: 1.05rem; }
     .feature-card p { margin: 0; color: var(--muted); font-size: 0.88rem; }
 
     .footer {
@@ -348,45 +494,48 @@
       text-align: center;
       color: var(--muted);
       font-size: 0.84rem;
-      background: var(--surface);
+      background: rgba(15, 23, 42, 0.8);
+      backdrop-filter: blur(10px);
     }
 
     /* ================= LOGIN VIEW ================= */
     .login-wrap {
-      min-height: calc(100vh - 130px);
+      min-height: calc(100vh - 100px);
       display: grid;
       place-items: center;
       padding: 32px 18px;
     }
     .login-card {
       width: 100%;
-      max-width: 440px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 28px;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+      max-width: 450px;
+      background: rgba(15, 23, 42, 0.86);
+      backdrop-filter: blur(18px);
+      border: 1px solid rgba(99, 102, 241, 0.35);
+      border-radius: 18px;
+      padding: 30px;
+      box-shadow: 0 24px 65px rgba(99, 102, 241, 0.2), 0 0 40px rgba(14, 165, 233, 0.1);
+      position: relative;
     }
-    .login-card h2 { margin: 0 0 6px 0; font-size: 1.45rem; }
+    .login-card h2 { margin: 0 0 6px 0; font-size: 1.48rem; }
     .login-card .sub { margin: 0 0 20px 0; color: var(--muted); font-size: 0.9rem; }
     .demo-creds {
-      background: rgba(14, 165, 233, 0.09);
-      border: 1px dashed rgba(14, 165, 233, 0.45);
-      border-radius: 10px;
-      padding: 12px 14px;
+      background: linear-gradient(135deg, rgba(14, 165, 233, 0.12), rgba(168, 85, 247, 0.12));
+      border: 1px dashed rgba(56, 189, 248, 0.55);
+      border-radius: 11px;
+      padding: 13px 15px;
       margin-bottom: 18px;
       font-size: 0.83rem;
     }
     .demo-creds code {
-      background: var(--surface-3);
-      padding: 2px 6px;
-      border-radius: 4px;
+      background: rgba(7, 13, 26, 0.8);
+      padding: 2px 7px;
+      border-radius: 5px;
       color: #38bdf8;
     }
     .login-err {
-      background: rgba(239, 68, 68, 0.14);
+      background: rgba(239, 68, 68, 0.16);
       border: 1px solid rgba(239, 68, 68, 0.45);
-      color: #fca5a5;
+      color: #fecaca;
       padding: 9px 12px;
       border-radius: 8px;
       font-size: 0.85rem;
@@ -410,11 +559,12 @@
     }
     .sidebar {
       background: var(--surface);
+      backdrop-filter: blur(14px);
       border: 1px solid var(--border);
-      border-radius: 12px;
+      border-radius: 14px;
       padding: 14px;
       position: sticky;
-      top: 76px;
+      top: 78px;
     }
     .side-title {
       font-size: 0.72rem;
@@ -430,7 +580,7 @@
       color: var(--muted);
       border: 1px solid transparent;
       padding: 9px 12px;
-      border-radius: 8px;
+      border-radius: 9px;
       font-size: 0.88rem;
       font-weight: 600;
       cursor: pointer;
@@ -438,12 +588,13 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      transition: all 0.18s;
     }
-    .side-btn:hover { background: var(--surface-2); color: var(--text); }
+    .side-btn:hover { background: rgba(255, 255, 255, 0.06); color: var(--text); }
     .side-btn.active {
-      background: rgba(14, 165, 233, 0.14);
-      border-color: rgba(14, 165, 233, 0.35);
-      color: #38bdf8;
+      background: linear-gradient(135deg, rgba(14, 165, 233, 0.18), rgba(99, 102, 241, 0.18));
+      border-color: rgba(56, 189, 248, 0.4);
+      color: #7dd3fc;
     }
 
     .dash-header {
@@ -454,23 +605,49 @@
       gap: 12px;
       margin-bottom: 18px;
     }
-    .dash-header h2 { margin: 0; font-size: 1.45rem; }
+    .dash-header h2 {
+      margin: 0;
+      font-size: 1.5rem;
+      background: linear-gradient(90deg, #f8fafc, #38bdf8);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
     .dash-header p { margin: 2px 0 0 0; color: var(--muted); font-size: 0.88rem; }
 
     .kpi-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
       gap: 14px;
       margin-bottom: 18px;
     }
     .kpi-card {
       background: var(--surface);
+      backdrop-filter: blur(12px);
       border: 1px solid var(--border);
-      border-radius: 12px;
+      border-radius: 13px;
       padding: 15px 17px;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.2s;
     }
-    .kpi-card small { color: var(--muted); font-size: 0.76rem; text-transform: uppercase; letter-spacing: 0.05em; }
-    .kpi-card strong { display: block; font-size: 1.5rem; margin-top: 5px; color: #38bdf8; }
+    .kpi-card:hover { transform: translateY(-3px); }
+    .kpi-card::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+    }
+    .kpi-1::before { background: linear-gradient(90deg, #06b6d4, #3b82f6); }
+    .kpi-2::before { background: linear-gradient(90deg, #8b5cf6, #ec4899); }
+    .kpi-3::before { background: linear-gradient(90deg, #10b981, #06b6d4); }
+    .kpi-4::before { background: linear-gradient(90deg, #f59e0b, #ec4899); }
+
+    .kpi-card small { color: var(--muted); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.05em; }
+    .kpi-card strong { display: block; font-size: 1.5rem; margin-top: 6px; }
+    .kpi-1 strong { color: #38bdf8; }
+    .kpi-2 strong { color: #c084fc; }
+    .kpi-3 strong { color: #34d399; }
+    .kpi-4 strong { color: #fbbf24; }
 
     .dash-grid {
       display: grid;
@@ -483,8 +660,9 @@
     }
     .card {
       background: var(--surface);
+      backdrop-filter: blur(12px);
       border: 1px solid var(--border);
-      border-radius: 12px;
+      border-radius: 14px;
       padding: 18px;
       margin-bottom: 18px;
     }
@@ -493,6 +671,16 @@
       font-size: 1.02rem;
       border-bottom: 1px solid var(--border);
       padding-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .step-badge {
+      font-size: 0.72rem;
+      padding: 2px 7px;
+      border-radius: 6px;
+      background: rgba(56, 189, 248, 0.16);
+      color: #38bdf8;
     }
     .toolbar {
       display: flex;
@@ -500,17 +688,17 @@
       gap: 10px;
       margin-bottom: 14px;
     }
-    .toolbar input { flex: 1 1 200px; }
-    .toolbar select { width: auto; min-width: 145px; }
+    .toolbar input { flex: 1 1 190px; }
+    .toolbar select { width: auto; min-width: 140px; }
     .table-wrap {
       overflow-x: auto;
       border: 1px solid var(--border);
-      border-radius: 9px;
+      border-radius: 10px;
     }
-    table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
     th {
-      background: var(--surface-2);
-      color: #38bdf8;
+      background: rgba(22, 32, 51, 0.95);
+      color: #7dd3fc;
       text-align: left;
       padding: 10px 11px;
       border-bottom: 1px solid var(--border);
@@ -518,45 +706,98 @@
     }
     td {
       padding: 9px 11px;
-      border-bottom: 1px solid rgba(40, 53, 72, 0.7);
+      border-bottom: 1px solid rgba(148, 163, 184, 0.12);
       vertical-align: middle;
     }
-    tr:hover td { background: rgba(56, 189, 248, 0.05); }
+    tr:hover td { background: rgba(56, 189, 248, 0.06); }
     .mono { font-family: "Consolas", monospace; }
+
+    .emp-cell { display: flex; align-items: center; gap: 9px; }
+    .avatar {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: #fff;
+      flex-shrink: 0;
+    }
+    .dept-pill {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .dept-eng  { background: rgba(14, 165, 233, 0.16); color: #38bdf8; border: 1px solid rgba(14, 165, 233, 0.35); }
+    .dept-fin  { background: rgba(16, 185, 129, 0.16); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.35); }
+    .dept-hr   { background: rgba(236, 72, 153, 0.16); color: #f472b6; border: 1px solid rgba(236, 72, 153, 0.35); }
+    .dept-prod { background: rgba(168, 85, 247, 0.16); color: #c084fc; border: 1px solid rgba(168, 85, 247, 0.35); }
+    .dept-def  { background: rgba(245, 158, 11, 0.16); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.35); }
+
     .detail-box {
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      border-radius: 9px;
-      padding: 12px 14px;
+      background: rgba(22, 32, 51, 0.85);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      border-radius: 10px;
+      padding: 13px 15px;
       margin-top: 10px;
       font-size: 0.86rem;
+      animation: fadeSlideUp 0.25s ease;
     }
     .detail-box p { margin: 4px 0; }
-    .history-list { margin: 6px 0 0 0; padding-left: 18px; color: var(--muted); font-size: 0.82rem; }
+    .history-list { margin: 6px 0 0 0; padding-left: 18px; color: #cbd5e1; font-size: 0.82rem; }
+
     .bar-track {
-      height: 8px;
+      height: 10px;
       background: var(--surface-3);
       border-radius: 999px;
       overflow: hidden;
-      margin-top: 5px;
+      margin-top: 6px;
     }
     .bar-fill {
       height: 100%;
-      background: linear-gradient(90deg, var(--primary), var(--indigo));
       border-radius: 999px;
+      transition: width 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+      background-size: 200% 100%;
+      animation: shimmerBar 3s linear infinite;
+    }
+    .payroll-split {
+      display: grid;
+      grid-template-columns: 240px 1fr;
+      gap: 24px;
+      align-items: center;
+    }
+    @media (max-width: 720px) {
+      .payroll-split { grid-template-columns: 1fr; }
     }
     .audit-item {
-      padding: 8px 10px;
-      border-left: 3px solid var(--primary);
-      background: var(--surface-2);
-      border-radius: 0 7px 7px 0;
+      padding: 9px 12px;
+      border-left: 3px solid var(--sky);
+      background: rgba(22, 32, 51, 0.75);
+      border-radius: 0 8px 8px 0;
       margin-bottom: 8px;
       font-size: 0.83rem;
+      animation: fadeSlideUp 0.25s ease;
     }
     .audit-item small { color: var(--muted); display: block; font-size: 0.75rem; }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+    }
   </style>
 </head>
 <body>
+  <div class="aurora-bg">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+    <div class="orb orb-4"></div>
+  </div>
+  <div class="grid-overlay"></div>
+
   <header class="navbar">
     <div class="nav-inner">
       <div class="brand" onclick="navigate('home')">
@@ -587,18 +828,18 @@
   <section id="view-home" class="view active">
     <div class="hero">
       <div>
-        <span class="hero-badge">Enterprise Workforce Platform &bull; ERMS v1.0</span>
+        <span class="hero-badge"><span class="dot-online"></span> Enterprise Workforce Platform &bull; ERMS v1.0</span>
         <h1>Modern <span>Employee Records</span> &amp; Payroll Operations in One Portal.</h1>
         <p>
-          VertexHR streamlines employee onboarding, centralized directory search by Employee ID, audited salary revisions, and real-time department payroll analytics for growing engineering and operations teams.
+          VertexHR brings employee onboarding, instant Employee ID lookup, audited salary revisions, and animated department payroll intelligence into a unified enterprise workspace.
         </p>
         <div class="hero-actions">
-          <button class="btn btn-primary" onclick="openPortal()">Launch HR Dashboard</button>
+          <button class="btn btn-colorful" onclick="openPortal()">Launch HR Dashboard &rarr;</button>
           <button class="btn btn-outline" onclick="navigate('login')">Sign In to Account</button>
-          <a class="btn btn-outline" href="https://github.com/kiran-ap04/employee-record-management-system" target="_blank" rel="noopener">View Source on GitHub</a>
+          <a class="btn btn-outline" href="https://github.com/kiran-ap04/employee-record-management-system" target="_blank" rel="noopener">GitHub Source</a>
         </div>
         <div class="trust-row">
-          <div class="trust-item"><strong id="homeEmpCount">5+</strong><span>Managed Employee Profiles</span></div>
+          <div class="trust-item"><strong id="homeEmpCount">5</strong><span>Active Employee Profiles</span></div>
           <div class="trust-item"><strong>100%</strong><span>Salary Revision Audit Trail</span></div>
           <div class="trust-item"><strong>4 Depts</strong><span>Real-Time Payroll Rollups</span></div>
         </div>
@@ -606,12 +847,54 @@
 
       <div class="hero-preview">
         <div class="preview-head">
-          <span>VertexHR Live Console Preview</span>
-          <span style="color:#4ade80;">&#9679; System Operational</span>
+          <span><strong>VertexHR</strong> Live Workforce Topology</span>
+          <span style="color:#4ade80;display:inline-flex;align-items:center;gap:6px;"><span class="dot-online"></span> Live Sync</span>
         </div>
+
+        <!-- Animated SVG Workforce Network Graphic -->
+        <div class="network-svg-wrap">
+          <svg viewBox="0 0 420 155" width="100%" height="145" aria-label="Animated workforce department network">
+            <defs>
+              <linearGradient id="gHub" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#06b6d4"/>
+                <stop offset="50%" stop-color="#6366f1"/>
+                <stop offset="100%" stop-color="#ec4899"/>
+              </linearGradient>
+            </defs>
+            <line x1="210" y1="78" x2="72"  y2="34" stroke="#38bdf8" stroke-width="2" class="flow-line"/>
+            <line x1="210" y1="78" x2="348" y2="34" stroke="#34d399" stroke-width="2" class="flow-line"/>
+            <line x1="210" y1="78" x2="72"  y2="122" stroke="#f472b6" stroke-width="2" class="flow-line"/>
+            <line x1="210" y1="78" x2="348" y2="122" stroke="#c084fc" stroke-width="2" class="flow-line"/>
+
+            <g>
+              <rect x="20" y="16" width="104" height="34" rx="10" fill="rgba(14,165,233,0.18)" stroke="#38bdf8"/>
+              <text x="72" y="37" fill="#7dd3fc" font-size="11" font-weight="700" text-anchor="middle">Engineering</text>
+            </g>
+            <g>
+              <rect x="296" y="16" width="104" height="34" rx="10" fill="rgba(16,185,129,0.18)" stroke="#34d399"/>
+              <text x="348" y="37" fill="#6ee7b7" font-size="11" font-weight="700" text-anchor="middle">Finance</text>
+            </g>
+            <g>
+              <rect x="20" y="106" width="104" height="34" rx="10" fill="rgba(236,72,153,0.18)" stroke="#f472b6"/>
+              <text x="72" y="127" fill="#f9a8d4" font-size="11" font-weight="700" text-anchor="middle">Human Res.</text>
+            </g>
+            <g>
+              <rect x="296" y="106" width="104" height="34" rx="10" fill="rgba(168,85,247,0.18)" stroke="#c084fc"/>
+              <text x="348" y="127" fill="#d8b4fe" font-size="11" font-weight="700" text-anchor="middle">Product</text>
+            </g>
+
+            <circle cx="210" cy="78" r="34" fill="url(#gHub)" opacity="0.22">
+              <animate attributeName="r" values="30;38;30" dur="3s" repeatCount="indefinite"/>
+            </circle>
+            <circle cx="210" cy="78" r="27" fill="url(#gHub)"/>
+            <text x="210" y="75" fill="#ffffff" font-size="11" font-weight="800" text-anchor="middle">ERMS</text>
+            <text x="210" y="88" fill="#e0f2fe" font-size="8.5" font-weight="600" text-anchor="middle">CORE</text>
+          </svg>
+        </div>
+
         <div class="preview-kpis">
           <div class="pkpi"><small>Active Employees</small><strong id="prevCount">5</strong></div>
-          <div class="pkpi"><small>Monthly Payroll Base</small><strong id="prevPayroll">424,000.00</strong></div>
+          <div class="pkpi"><small>Monthly Payroll Base</small><strong id="prevPayroll" style="color:#34d399;">424,000.00</strong></div>
         </div>
         <div class="preview-list" id="homePreviewRows"></div>
       </div>
@@ -620,28 +903,28 @@
     <div class="section">
       <div class="section-title">
         <h2>Everything Your HR &amp; Payroll Team Needs</h2>
-        <p>Built on validated data models, persistent storage, and transparent compensation tracking.</p>
+        <p>Interactive records management, colorful department insights, and full compensation auditing.</p>
       </div>
       <div class="features-grid">
         <div class="feature-card">
-          <div class="feature-icon">01</div>
+          <div class="feature-icon fi-1">01</div>
           <h3>Employee Onboarding</h3>
-          <p>Register employee details with enforced ID patterns, unique ID checks, email validation, and positive salary rules.</p>
+          <p>Register employee details with enforced ID patterns, duplicate guards, email checks, and positive salary validation.</p>
         </div>
         <div class="feature-card">
-          <div class="feature-icon">02</div>
-          <h3>Directory &amp; Sorting</h3>
-          <p>Browse all workforce records in a filterable, sortable directory across Engineering, Finance, HR, and Product.</p>
+          <div class="feature-icon fi-2">02</div>
+          <h3>Colorful Directory</h3>
+          <p>Browse all workforce records with color-coded department badges, avatar initials, search filters, and multi-column sorting.</p>
         </div>
         <div class="feature-card">
-          <div class="feature-icon">03</div>
+          <div class="feature-icon fi-3">03</div>
           <h3>Instant ID Search</h3>
-          <p>Look up any employee by Employee ID to inspect designation, contact info, timestamps, and full pay history.</p>
+          <p>Look up any employee by Employee ID to inspect designation, contact info, timestamps, and complete salary history.</p>
         </div>
         <div class="feature-card">
-          <div class="feature-icon">04</div>
+          <div class="feature-icon fi-4">04</div>
           <h3>Audited Salary Updates</h3>
-          <p>Revise salaries with promotion or appraisal notes while preserving every previous salary change in an immutable log.</p>
+          <p>Revise salaries with promotion notes while logging every change into an immutable audit log and animated payroll charts.</p>
         </div>
       </div>
     </div>
@@ -656,21 +939,21 @@
   <section id="view-login" class="view">
     <div class="login-wrap">
       <div class="login-card">
-        <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px;">
+        <div style="display:flex;align-items:center;gap:11px;margin-bottom:16px;">
           <div class="logo-mark">VH</div>
           <div>
-            <strong style="font-size:1.05rem;">VertexHR Portal</strong>
-            <span style="display:block;font-size:0.75rem;color:var(--muted);">Authorized HR &amp; Admin Access</span>
+            <strong style="font-size:1.08rem;">VertexHR Portal</strong>
+            <span style="display:block;font-size:0.75rem;color:var(--muted);">Authorized HR &amp; Payroll Access</span>
           </div>
         </div>
         <h2>Sign in to your account</h2>
-        <p class="sub">Access the Employee Record Management Dashboard.</p>
+        <p class="sub">Access the interactive Employee Record Management Dashboard.</p>
 
         <div class="demo-creds">
-          <div style="margin-bottom:6px;"><strong>Demo HR Admin Credentials:</strong></div>
+          <div style="margin-bottom:6px;color:#7dd3fc;"><strong>Demo HR Admin Credentials:</strong></div>
           <div>Email: <code>admin@vertexhr.com</code> &nbsp;|&nbsp; Password: <code>erms2026</code></div>
-          <button type="button" class="btn btn-outline btn-sm" style="margin-top:9px;width:100%;" id="fillDemoBtn">
-            1-Click Fill Demo Credentials
+          <button type="button" class="btn btn-outline btn-sm" style="margin-top:10px;width:100%;" id="fillDemoBtn">
+            &#9889; 1-Click Fill Demo Credentials
           </button>
         </div>
 
@@ -693,9 +976,9 @@
               <option value="People Operations Lead">People Operations Lead</option>
             </select>
           </div>
-          <button type="submit" class="btn btn-primary" style="width:100%;margin-top:6px;">Sign In to Dashboard</button>
+          <button type="submit" class="btn btn-colorful" style="width:100%;margin-top:8px;">Sign In to Dashboard &rarr;</button>
         </form>
-        <p style="text-align:center;margin:14px 0 0 0;font-size:0.84rem;color:var(--muted);">
+        <p style="text-align:center;margin:16px 0 0 0;font-size:0.84rem;color:var(--muted);">
           <a href="#home" onclick="navigate('home');return false;" style="color:#38bdf8;">&larr; Back to Home</a>
         </p>
       </div>
@@ -713,7 +996,7 @@
         <div class="side-title" style="margin-top:12px;">Actions</div>
         <button class="side-btn" id="seedBtn">Reset Sample Data</button>
         <button class="side-btn" id="exportBtn">Export JSON</button>
-        <button class="side-btn" onclick="logout()" style="color:#fca5a5;">Sign Out</button>
+        <button class="side-btn" onclick="logout()" style="color:#fda4af;">Sign Out</button>
       </aside>
 
       <div>
@@ -729,10 +1012,10 @@
         </div>
 
         <div class="kpi-grid">
-          <div class="kpi-card"><small>Total Employees</small><strong id="statCount">0</strong></div>
-          <div class="kpi-card"><small>Departments</small><strong id="statDepts">0</strong></div>
-          <div class="kpi-card"><small>Total Payroll</small><strong id="statPayroll">0.00</strong></div>
-          <div class="kpi-card"><small>Average Salary</small><strong id="statAvg">0.00</strong></div>
+          <div class="kpi-card kpi-1"><small>Total Employees</small><strong id="statCount">0</strong></div>
+          <div class="kpi-card kpi-2"><small>Departments</small><strong id="statDepts">0</strong></div>
+          <div class="kpi-card kpi-3"><small>Total Payroll (INR)</small><strong id="statPayroll">0.00</strong></div>
+          <div class="kpi-card kpi-4"><small>Average Salary (INR)</small><strong id="statAvg">0.00</strong></div>
         </div>
 
         <!-- TAB: OVERVIEW & DIRECTORY -->
@@ -740,7 +1023,7 @@
           <div class="dash-grid">
             <div>
               <section class="card">
-                <h3>1. Add Employee Details</h3>
+                <h3><span class="step-badge">01</span> Add Employee Details</h3>
                 <form id="addForm">
                   <div class="field"><label for="empId">Employee ID (e.g., EMP106)</label><input id="empId" required placeholder="EMP106" /></div>
                   <div class="field"><label for="empName">Full Name</label><input id="empName" required placeholder="Divya Menon" /></div>
@@ -753,7 +1036,7 @@
               </section>
 
               <section class="card">
-                <h3>3. Search by Employee ID</h3>
+                <h3><span class="step-badge">03</span> Search by Employee ID</h3>
                 <div style="display:flex;gap:8px;">
                   <input id="searchIdInput" placeholder="Enter ID (e.g., EMP103)" />
                   <button type="button" class="btn btn-primary" id="searchIdBtn">Search</button>
@@ -762,7 +1045,7 @@
               </section>
 
               <section class="card">
-                <h3>4. Update Employee Salary</h3>
+                <h3><span class="step-badge">04</span> Update Employee Salary</h3>
                 <form id="salaryForm">
                   <div class="field"><label for="updId">Employee ID</label><input id="updId" required placeholder="EMP103" /></div>
                   <div class="field"><label for="updSalary">New Salary (INR)</label><input id="updSalary" type="number" step="0.01" min="1" required placeholder="96500" /></div>
@@ -774,7 +1057,7 @@
 
             <div>
               <section class="card">
-                <h3>2. Employee Records Directory</h3>
+                <h3><span class="step-badge">02</span> Employee Records Directory</h3>
                 <div class="toolbar">
                   <input id="filterQuery" placeholder="Filter by ID, name, or designation..." />
                   <select id="deptFilter"><option value="">All Departments</option></select>
@@ -790,7 +1073,7 @@
                     <thead>
                       <tr>
                         <th>ID</th>
-                        <th>Name</th>
+                        <th>Employee</th>
                         <th>Department</th>
                         <th>Designation</th>
                         <th>Salary (INR)</th>
@@ -804,7 +1087,7 @@
               </section>
 
               <section class="card">
-                <h3>5. Department Payroll Summary</h3>
+                <h3><span class="step-badge">05</span> Department Payroll Summary</h3>
                 <div class="table-wrap">
                   <table>
                     <thead>
@@ -826,8 +1109,13 @@
         <!-- TAB: PAYROLL BREAKDOWN -->
         <div id="tab-payroll" class="dash-tab" style="display:none;">
           <section class="card">
-            <h3>Department Budget Allocation</h3>
-            <div id="payrollBars"></div>
+            <h3>Animated Department Payroll Distribution</h3>
+            <div class="payroll-split">
+              <div style="text-align:center;">
+                <svg id="donutChart" viewBox="0 0 200 200" width="210" height="210" aria-label="Department payroll donut chart"></svg>
+              </div>
+              <div id="payrollBars"></div>
+            </div>
           </section>
         </div>
 
@@ -854,6 +1142,20 @@
       "hr@vertexhr.com": { pass: "erms2026", name: "Ananya Rao" }
     };
 
+    const DEPT_COLORS = {
+      "Engineering": { cls: "dept-eng", grad: "linear-gradient(90deg, #06b6d4, #3b82f6, #06b6d4)", stroke: "#38bdf8" },
+      "Finance": { cls: "dept-fin", grad: "linear-gradient(90deg, #10b981, #34d399, #10b981)", stroke: "#34d399" },
+      "Human Resources": { cls: "dept-hr", grad: "linear-gradient(90deg, #ec4899, #f472b6, #ec4899)", stroke: "#f472b6" },
+      "Product": { cls: "dept-prod", grad: "linear-gradient(90deg, #8b5cf6, #c084fc, #8b5cf6)", stroke: "#c084fc" }
+    };
+    const AVATAR_GRADS = [
+      "linear-gradient(135deg, #06b6d4, #3b82f6)",
+      "linear-gradient(135deg, #8b5cf6, #ec4899)",
+      "linear-gradient(135deg, #10b981, #0ea5e9)",
+      "linear-gradient(135deg, #f59e0b, #ef4444)",
+      "linear-gradient(135deg, #ec4899, #6366f1)"
+    ];
+
     const SAMPLE_DATA = [
       { emp_id: "EMP101", name: "Aarav Sharma", department: "Engineering", designation: "Senior Software Engineer", salary: 95000, email: "aarav.sharma@company.com" },
       { emp_id: "EMP102", name: "Meera Krishnan", department: "Finance", designation: "Financial Analyst", salary: 72000, email: "meera.krishnan@company.com" },
@@ -862,16 +1164,35 @@
       { emp_id: "EMP105", name: "Karthik Nair", department: "Product", designation: "Product Manager", salary: 105000, email: "karthik.nair@company.com" }
     ];
 
-    function nowUtc() {
-      return new Date().toISOString().replace("T", " ").slice(0, 19) + " UTC";
-    }
-
-    function fmtMoney(n) {
-      return Number(n).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-    }
-
+    function nowUtc() { return new Date().toISOString().replace("T", " ").slice(0, 19) + " UTC"; }
+    function fmtMoney(n) { return Number(n).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
     function escapeHtml(str) {
       return String(str).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+    }
+    function initials(name) {
+      return name.trim().split(/\s+/).slice(0, 2).map(w => w[0]?.toUpperCase() || "").join("") || "EM";
+    }
+    function deptMeta(dept) {
+      return DEPT_COLORS[dept] || { cls: "dept-def", grad: "linear-gradient(90deg, #f59e0b, #fbbf24, #f59e0b)", stroke: "#fbbf24" };
+    }
+
+    function animateCounter(el, target, isMoney = false) {
+      const start = Number(el.dataset.val || 0);
+      if (start === target) {
+        el.textContent = isMoney ? fmtMoney(target) : String(target);
+        return;
+      }
+      el.dataset.val = String(target);
+      const dur = 480;
+      const t0 = performance.now();
+      function step(now) {
+        const p = Math.min(1, (now - t0) / dur);
+        const eased = 1 - Math.pow(1 - p, 3);
+        const cur = start + (target - start) * eased;
+        el.textContent = isMoney ? fmtMoney(cur) : String(Math.round(cur));
+        if (p < 1) requestAnimationFrame(step);
+      }
+      requestAnimationFrame(step);
     }
 
     function seedRecords() {
@@ -880,7 +1201,6 @@
       localStorage.setItem(STORAGE_KEY, JSON.stringify(seeded));
       return seeded;
     }
-
     function loadRecords() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
@@ -889,16 +1209,12 @@
         return Array.isArray(parsed) && parsed.length ? parsed : seedRecords();
       } catch { return seedRecords(); }
     }
-
     function loadAudit() {
       try {
         const raw = localStorage.getItem(AUDIT_KEY);
-        return raw ? JSON.parse(raw) : [
-          { ts: nowUtc(), event: "SYSTEM_INIT", detail: "Seeded initial 5 employee records." }
-        ];
+        return raw ? JSON.parse(raw) : [{ ts: nowUtc(), event: "SYSTEM_INIT", detail: "Seeded initial 5 employee records." }];
       } catch { return []; }
     }
-
     function getSession() {
       try {
         const raw = localStorage.getItem(AUTH_KEY);
@@ -955,11 +1271,8 @@
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
-    window.openPortal = function() {
-      navigate(getSession() ? "dashboard" : "login");
-    };
-
-    window.logout = function() {
+    window.openPortal = () => navigate(getSession() ? "dashboard" : "login");
+    window.logout = () => {
       const sess = getSession();
       if (sess) logAudit("LOGOUT", `${sess.email} signed out.`);
       localStorage.removeItem(AUTH_KEY);
@@ -967,13 +1280,10 @@
       showToast("Signed out safely.");
       navigate("home");
     };
-
-    window.switchDashTab = function(tab) {
+    window.switchDashTab = tab => {
       document.querySelectorAll(".dash-tab").forEach(el => { el.style.display = "none"; });
       document.getElementById(`tab-${tab}`).style.display = "block";
-      document.querySelectorAll(".side-btn[data-tab]").forEach(b => {
-        b.classList.toggle("active", b.dataset.tab === tab);
-      });
+      document.querySelectorAll(".side-btn[data-tab]").forEach(b => b.classList.toggle("active", b.dataset.tab === tab));
       renderAll();
     };
 
@@ -985,7 +1295,7 @@
       document.getElementById("homePreviewRows").innerHTML = records.slice(0, 4).map(r => `
         <div class="preview-row">
           <span><strong class="mono" style="color:#38bdf8;">${escapeHtml(r.emp_id)}</strong> &bull; ${escapeHtml(r.name)}</span>
-          <span class="mono">${fmtMoney(r.salary)}</span>
+          <span class="mono" style="color:#34d399;">${fmtMoney(r.salary)}</span>
         </div>`).join("");
     }
 
@@ -995,6 +1305,7 @@
         box.innerHTML = '<div class="detail-box" style="color:#fca5a5;">No employee found for that ID.</div>';
         return;
       }
+      const dm = deptMeta(emp.department);
       const hist = emp.salary_history && emp.salary_history.length
         ? "<ul class='history-list'>" + emp.salary_history.map(h =>
             `<li>${fmtMoney(h.previous_salary)} &rarr; ${fmtMoney(h.new_salary)} (${escapeHtml(h.changed_at)}) — ${escapeHtml(h.reason)}</li>`
@@ -1002,15 +1313,40 @@
         : "<p style='color:var(--muted);margin-top:4px;'>No salary revisions recorded yet.</p>";
       box.innerHTML = `
         <div class="detail-box">
-          <p><strong>ID:</strong> <span class="mono">${escapeHtml(emp.emp_id)}</span></p>
+          <p><strong>ID:</strong> <span class="mono" style="color:#38bdf8;">${escapeHtml(emp.emp_id)}</span></p>
           <p><strong>Name:</strong> ${escapeHtml(emp.name)}</p>
-          <p><strong>Department:</strong> ${escapeHtml(emp.department)} &bull; ${escapeHtml(emp.designation)}</p>
-          <p><strong>Current Salary:</strong> ${fmtMoney(emp.salary)} INR</p>
+          <p><strong>Department:</strong> <span class="dept-pill ${dm.cls}">${escapeHtml(emp.department)}</span> &bull; ${escapeHtml(emp.designation)}</p>
+          <p><strong>Current Salary:</strong> <span style="color:#34d399;font-weight:700;">${fmtMoney(emp.salary)} INR</span></p>
           <p><strong>Email:</strong> ${escapeHtml(emp.email)}</p>
           <p><strong>Updated:</strong> ${escapeHtml(emp.updated_at)}</p>
           <p><strong>Salary History:</strong></p>
           ${hist}
         </div>`;
+    }
+
+    function renderDonut(deptRows, totalPayroll) {
+      const svg = document.getElementById("donutChart");
+      const r = 74;
+      const circ = 2 * Math.PI * r;
+      let offset = 0;
+      const circles = deptRows.map(row => {
+        const frac = totalPayroll ? row.sum / totalPayroll : 0;
+        const len = frac * circ;
+        const dm = deptMeta(row.dept);
+        const seg = `<circle cx="100" cy="100" r="${r}" fill="transparent" stroke="${dm.stroke}" stroke-width="24"
+          stroke-dasharray="${len} ${circ - len}" stroke-dashoffset="${-offset}"
+          transform="rotate(-90 100 100)">
+          <animate attributeName="stroke-dasharray" from="0 ${circ}" to="${len} ${circ - len}" dur="0.7s" fill="freeze"/>
+        </circle>`;
+        offset += len;
+        return seg;
+      }).join("");
+      svg.innerHTML = `
+        <circle cx="100" cy="100" r="${r}" fill="transparent" stroke="rgba(148,163,184,0.14)" stroke-width="24"/>
+        ${circles}
+        <text x="100" y="95" text-anchor="middle" fill="#94a3b8" font-size="11" font-weight="600">TOTAL PAYROLL</text>
+        <text x="100" y="114" text-anchor="middle" fill="#f8fafc" font-size="14" font-weight="800">${fmtMoney(totalPayroll)}</text>
+      `;
     }
 
     function renderAll() {
@@ -1037,25 +1373,34 @@
       };
       view.sort(sorters[sortBy] || sorters.emp_id);
 
-      document.getElementById("recordsBody").innerHTML = view.length ? view.map(r => `
+      document.getElementById("recordsBody").innerHTML = view.length ? view.map((r, idx) => {
+        const dm = deptMeta(r.department);
+        const av = AVATAR_GRADS[idx % AVATAR_GRADS.length];
+        return `
         <tr>
-          <td class="mono">${escapeHtml(r.emp_id)}</td>
-          <td>${escapeHtml(r.name)}</td>
-          <td>${escapeHtml(r.department)}</td>
+          <td class="mono" style="color:#38bdf8;font-weight:700;">${escapeHtml(r.emp_id)}</td>
+          <td>
+            <div class="emp-cell">
+              <span class="avatar" style="background:${av};">${escapeHtml(initials(r.name))}</span>
+              <span>${escapeHtml(r.name)}</span>
+            </div>
+          </td>
+          <td><span class="dept-pill ${dm.cls}">${escapeHtml(r.department)}</span></td>
           <td>${escapeHtml(r.designation)}</td>
-          <td class="mono">${fmtMoney(r.salary)}</td>
+          <td class="mono" style="color:#34d399;font-weight:700;">${fmtMoney(r.salary)}</td>
           <td>${escapeHtml(r.email)}</td>
           <td style="white-space:nowrap;">
             <button class="btn btn-outline btn-sm" onclick="inspectEmp('${escapeHtml(r.emp_id)}')">Inspect</button>
             <button class="btn btn-danger" onclick="deleteEmp('${escapeHtml(r.emp_id)}')">Delete</button>
           </td>
-        </tr>`).join("") : '<tr><td colspan="7" style="text-align:center;color:var(--muted);padding:18px;">No matching employee records.</td></tr>';
+        </tr>`;
+      }).join("") : '<tr><td colspan="7" style="text-align:center;color:var(--muted);padding:18px;">No matching employee records.</td></tr>';
 
       const totalPayroll = records.reduce((s, r) => s + r.salary, 0);
-      document.getElementById("statCount").textContent = records.length;
-      document.getElementById("statDepts").textContent = depts.length;
-      document.getElementById("statPayroll").textContent = fmtMoney(totalPayroll);
-      document.getElementById("statAvg").textContent = records.length ? fmtMoney(totalPayroll / records.length) : "0.00";
+      animateCounter(document.getElementById("statCount"), records.length, false);
+      animateCounter(document.getElementById("statDepts"), depts.length, false);
+      animateCounter(document.getElementById("statPayroll"), totalPayroll, true);
+      animateCounter(document.getElementById("statAvg"), records.length ? totalPayroll / records.length : 0, true);
 
       const deptMap = {};
       for (const r of records) {
@@ -1068,40 +1413,43 @@
         return { dept: d, hc: list.length, sum, avg: sum / list.length };
       });
 
-      document.getElementById("deptBody").innerHTML = deptRows.map(r => `
-        <tr>
-          <td>${escapeHtml(r.dept)}</td>
+      document.getElementById("deptBody").innerHTML = deptRows.map(r => {
+        const dm = deptMeta(r.dept);
+        return `<tr>
+          <td><span class="dept-pill ${dm.cls}">${escapeHtml(r.dept)}</span></td>
           <td class="mono">${r.hc}</td>
-          <td class="mono">${fmtMoney(r.sum)}</td>
+          <td class="mono" style="color:#34d399;">${fmtMoney(r.sum)}</td>
           <td class="mono">${fmtMoney(r.avg)}</td>
-        </tr>`).join("");
+        </tr>`;
+      }).join("");
 
+      renderDonut(deptRows, totalPayroll);
       document.getElementById("payrollBars").innerHTML = deptRows.map(r => {
         const pct = totalPayroll ? Math.round((r.sum / totalPayroll) * 100) : 0;
-        return `<div style="margin-bottom:14px;">
+        const dm = deptMeta(r.dept);
+        return `<div style="margin-bottom:15px;">
           <div style="display:flex;justify-content:space-between;font-size:0.88rem;">
             <strong>${escapeHtml(r.dept)} (${r.hc} staff)</strong>
-            <span class="mono">${fmtMoney(r.sum)} INR (${pct}%)</span>
+            <span class="mono" style="color:${dm.stroke};">${fmtMoney(r.sum)} INR (${pct}%)</span>
           </div>
-          <div class="bar-track"><div class="bar-fill" style="width:${pct}%;"></div></div>
+          <div class="bar-track"><div class="bar-fill" style="width:${pct}%;background:${dm.grad};"></div></div>
         </div>`;
       }).join("");
 
       document.getElementById("auditLogList").innerHTML = auditLogs.map(a => `
         <div class="audit-item">
-          <strong>${escapeHtml(a.event)}</strong> &mdash; ${escapeHtml(a.detail)}
+          <strong style="color:#38bdf8;">${escapeHtml(a.event)}</strong> &mdash; ${escapeHtml(a.detail)}
           <small>${escapeHtml(a.ts)}</small>
         </div>`).join("");
     }
 
-    window.inspectEmp = function(empId) {
+    window.inspectEmp = empId => {
       const emp = records.find(r => r.emp_id === empId);
       document.getElementById("searchIdInput").value = empId;
       document.getElementById("updId").value = empId;
       renderDetail(emp);
     };
-
-    window.deleteEmp = function(empId) {
+    window.deleteEmp = empId => {
       records = records.filter(r => r.emp_id !== empId);
       saveRecords();
       logAudit("DELETE_EMPLOYEE", `Removed employee ${empId}.`);
@@ -1110,7 +1458,6 @@
       showToast(`Deleted employee ${empId}.`);
     };
 
-    // Login handlers
     document.getElementById("fillDemoBtn").addEventListener("click", () => {
       document.getElementById("loginEmail").value = "admin@vertexhr.com";
       document.getElementById("loginPassword").value = "erms2026";
@@ -1123,14 +1470,12 @@
       const pass = document.getElementById("loginPassword").value;
       const role = document.getElementById("loginRole").value;
       const errBox = document.getElementById("loginError");
-
       const account = VALID_USERS[email];
       if (!account || account.pass !== pass) {
         errBox.textContent = "Invalid work email or password. Use Demo Credentials (admin@vertexhr.com / erms2026).";
         errBox.style.display = "block";
         return;
       }
-
       errBox.style.display = "none";
       localStorage.setItem(AUTH_KEY, JSON.stringify({ email, name: account.name, role, signedInAt: nowUtc() }));
       logAudit("LOGIN", `${account.name} (${role}) signed in.`);
@@ -1138,7 +1483,6 @@
       navigate("dashboard");
     });
 
-    // CRUD forms
     document.getElementById("addForm").addEventListener("submit", e => {
       e.preventDefault();
       const emp_id = document.getElementById("empId").value.trim().toUpperCase();
@@ -1178,7 +1522,6 @@
       const id = document.getElementById("updId").value.trim().toUpperCase();
       const newSal = Math.round(parseFloat(document.getElementById("updSalary").value) * 100) / 100;
       const reason = document.getElementById("updReason").value.trim() || "Annual performance revision";
-
       const emp = records.find(r => r.emp_id === id);
       if (!emp) return showToast(`No employee found with ID '${id}'.`, false);
       if (!(newSal > 0)) return showToast("New salary must be greater than zero.", false);
@@ -1221,7 +1564,6 @@
       logAudit("EXPORT_JSON", `Exported ${records.length} records to employees.json.`);
     });
 
-    // Initial boot
     const hashView = location.hash.replace("#", "");
     const initial = ["home", "login", "dashboard"].includes(hashView) ? hashView : "home";
     updateNavState();
