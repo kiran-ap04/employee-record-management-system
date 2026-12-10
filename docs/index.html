@@ -3,107 +3,482 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Employee Record Management System (ERMS v1.0)</title>
+  <title>VertexHR — Employee Record Management System (ERMS)</title>
   <style>
     :root {
-      --bg: #0b1120;
-      --surface: #111827;
-      --surface-2: #1e293b;
-      --border: #334155;
-      --text: #f1f5f9;
+      --bg: #070d1a;
+      --surface: #0f172a;
+      --surface-2: #162033;
+      --surface-3: #1e293b;
+      --border: #283548;
+      --text: #f8fafc;
       --muted: #94a3b8;
-      --accent: #38bdf8;
-      --accent-dark: #0284c7;
+      --primary: #0ea5e9;
+      --primary-hover: #0284c7;
+      --indigo: #6366f1;
       --green: #22c55e;
       --amber: #f59e0b;
       --red: #ef4444;
     }
     * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
     body {
       margin: 0;
-      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
-      background: radial-gradient(circle at top right, #0f172a 0%, var(--bg) 60%);
+      font-family: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
       color: var(--text);
       min-height: 100vh;
+      line-height: 1.5;
     }
-    header {
-      background: rgba(17, 24, 39, 0.9);
-      backdrop-filter: blur(8px);
-      border-bottom: 1px solid var(--border);
-      padding: 16px 24px;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
+    a { color: inherit; text-decoration: none; }
+
+    /* Top Navigation */
+    .navbar {
       position: sticky;
       top: 0;
-      z-index: 20;
+      z-index: 50;
+      background: rgba(7, 13, 26, 0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
     }
-    .brand h1 {
-      margin: 0;
-      font-size: 1.25rem;
-      color: var(--text);
+    .nav-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 12px 24px;
       display: flex;
       align-items: center;
-      gap: 10px;
-    }
-    .pill {
-      font-size: 0.72rem;
-      background: rgba(56, 189, 248, 0.15);
-      color: var(--accent);
-      border: 1px solid rgba(56, 189, 248, 0.35);
-      padding: 2px 8px;
-      border-radius: 999px;
-      font-weight: 600;
-    }
-    .brand p {
-      margin: 3px 0 0 0;
-      font-size: 0.85rem;
-      color: var(--muted);
-    }
-    .header-actions {
-      display: flex;
-      gap: 8px;
+      justify-content: space-between;
+      gap: 16px;
       flex-wrap: wrap;
     }
-    main {
-      max-width: 1240px;
-      margin: 22px auto;
-      padding: 0 18px 40px;
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      cursor: pointer;
     }
-    .stats-grid {
+    .logo-mark {
+      width: 36px;
+      height: 36px;
+      border-radius: 9px;
+      background: linear-gradient(135deg, var(--primary), var(--indigo));
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-      gap: 14px;
-      margin-bottom: 20px;
+      place-items: center;
+      font-weight: 800;
+      font-size: 1rem;
+      color: #fff;
+      box-shadow: 0 4px 14px rgba(14, 165, 233, 0.35);
     }
-    .stat-card {
+    .brand-name {
+      font-weight: 700;
+      font-size: 1.08rem;
+      letter-spacing: -0.01em;
+    }
+    .brand-sub {
+      font-size: 0.72rem;
+      color: var(--muted);
+      display: block;
+      margin-top: -2px;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .nav-btn {
+      background: transparent;
+      color: var(--muted);
+      border: 1px solid transparent;
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .nav-btn:hover { color: var(--text); background: var(--surface-2); }
+    .nav-btn.active {
+      color: #38bdf8;
+      background: rgba(14, 165, 233, 0.12);
+      border-color: rgba(14, 165, 233, 0.3);
+    }
+    .nav-cta {
+      background: linear-gradient(135deg, var(--primary), var(--primary-hover));
+      color: #fff;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .nav-cta:hover { filter: brightness(1.08); }
+    .user-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.83rem;
+      color: var(--text);
+    }
+    .dot-online {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--green);
+      display: inline-block;
+    }
+
+    /* Views */
+    .view { display: none; }
+    .view.active { display: block; }
+
+    /* Shared Buttons & Forms */
+    .btn {
+      cursor: pointer;
+      border-radius: 8px;
+      padding: 10px 16px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      border: 1px solid transparent;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: all 0.15s;
+    }
+    .btn-primary { background: linear-gradient(135deg, var(--primary), var(--primary-hover)); color: #fff; }
+    .btn-primary:hover { filter: brightness(1.08); }
+    .btn-outline { background: var(--surface-2); color: var(--text); border-color: var(--border); }
+    .btn-outline:hover { border-color: var(--primary); }
+    .btn-success { background: #16a34a; color: #fff; }
+    .btn-success:hover { background: #15803d; }
+    .btn-danger {
+      background: rgba(239, 68, 68, 0.15);
+      color: #fca5a5;
+      border-color: rgba(239, 68, 68, 0.35);
+      padding: 5px 10px;
+      font-size: 0.78rem;
+    }
+    .btn-sm { padding: 5px 10px; font-size: 0.78rem; }
+
+    label {
+      display: block;
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-bottom: 5px;
+      font-weight: 500;
+    }
+    input, select {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 0.92rem;
+      outline: none;
+    }
+    input:focus, select:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.15); }
+    .field { margin-bottom: 12px; }
+
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      z-index: 100;
+      padding: 12px 18px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+      display: none;
+      max-width: 420px;
+    }
+    .toast.show { display: block; }
+    .toast.ok { background: #052e16; border: 1px solid #22c55e; color: #86efac; }
+    .toast.err { background: #450a0a; border: 1px solid #ef4444; color: #fca5a5; }
+
+    /* ================= HOME VIEW ================= */
+    .hero {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 64px 24px 48px;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 40px;
+      align-items: center;
+    }
+    @media (max-width: 920px) {
+      .hero { grid-template-columns: 1fr; padding-top: 38px; }
+    }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(14, 165, 233, 0.12);
+      border: 1px solid rgba(14, 165, 233, 0.35);
+      color: #38bdf8;
+      padding: 5px 13px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin-bottom: 16px;
+    }
+    .hero h1 {
+      font-size: clamp(2rem, 3.8vw, 3.1rem);
+      line-height: 1.12;
+      margin: 0 0 16px 0;
+      letter-spacing: -0.02em;
+    }
+    .hero h1 span {
+      background: linear-gradient(90deg, #38bdf8, #818cf8);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .hero p {
+      color: var(--muted);
+      font-size: 1.05rem;
+      max-width: 580px;
+      margin: 0 0 26px 0;
+    }
+    .hero-actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 30px;
+    }
+    .trust-row {
+      display: flex;
+      gap: 28px;
+      flex-wrap: wrap;
+      border-top: 1px solid var(--border);
+      padding-top: 20px;
+    }
+    .trust-item strong { display: block; font-size: 1.25rem; color: var(--text); }
+    .trust-item span { font-size: 0.8rem; color: var(--muted); }
+
+    .hero-preview {
+      background: linear-gradient(180deg, var(--surface-2), var(--surface));
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+      box-shadow: 0 24px 55px rgba(0, 0, 0, 0.45);
+    }
+    .preview-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+    .preview-kpis {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .pkpi {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 10px;
-      padding: 14px 16px;
+      padding: 12px;
     }
-    .stat-label {
-      font-size: 0.8rem;
-      color: var(--muted);
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
+    .pkpi small { color: var(--muted); font-size: 0.74rem; display: block; }
+    .pkpi strong { font-size: 1.2rem; color: #38bdf8; }
+    .preview-list {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.83rem;
     }
-    .stat-value {
-      font-size: 1.5rem;
-      font-weight: 700;
-      margin-top: 6px;
-      color: var(--accent);
+    .preview-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 7px 0;
+      border-bottom: 1px solid rgba(40, 53, 72, 0.7);
     }
-    .layout {
+    .preview-row:last-child { border-bottom: none; }
+
+    .section {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 34px 24px 56px;
+    }
+    .section-title {
+      text-align: center;
+      margin-bottom: 28px;
+    }
+    .section-title h2 { font-size: 1.7rem; margin: 0 0 8px 0; }
+    .section-title p { color: var(--muted); margin: 0; }
+    .features-grid {
       display: grid;
-      grid-template-columns: 360px 1fr;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 16px;
+    }
+    .feature-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+    }
+    .feature-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 9px;
+      background: rgba(14, 165, 233, 0.14);
+      color: #38bdf8;
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+    .feature-card h3 { margin: 0 0 6px 0; font-size: 1.02rem; }
+    .feature-card p { margin: 0; color: var(--muted); font-size: 0.88rem; }
+
+    .footer {
+      border-top: 1px solid var(--border);
+      padding: 22px 24px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.84rem;
+      background: var(--surface);
+    }
+
+    /* ================= LOGIN VIEW ================= */
+    .login-wrap {
+      min-height: calc(100vh - 130px);
+      display: grid;
+      place-items: center;
+      padding: 32px 18px;
+    }
+    .login-card {
+      width: 100%;
+      max-width: 440px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+    }
+    .login-card h2 { margin: 0 0 6px 0; font-size: 1.45rem; }
+    .login-card .sub { margin: 0 0 20px 0; color: var(--muted); font-size: 0.9rem; }
+    .demo-creds {
+      background: rgba(14, 165, 233, 0.09);
+      border: 1px dashed rgba(14, 165, 233, 0.45);
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-bottom: 18px;
+      font-size: 0.83rem;
+    }
+    .demo-creds code {
+      background: var(--surface-3);
+      padding: 2px 6px;
+      border-radius: 4px;
+      color: #38bdf8;
+    }
+    .login-err {
+      background: rgba(239, 68, 68, 0.14);
+      border: 1px solid rgba(239, 68, 68, 0.45);
+      color: #fca5a5;
+      padding: 9px 12px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      margin-bottom: 14px;
+      display: none;
+    }
+
+    /* ================= DASHBOARD VIEW ================= */
+    .dash-shell {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 22px 24px 48px;
+      display: grid;
+      grid-template-columns: 230px 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+    @media (max-width: 980px) {
+      .dash-shell { grid-template-columns: 1fr; }
+    }
+    .sidebar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      position: sticky;
+      top: 76px;
+    }
+    .side-title {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      padding: 6px 10px;
+    }
+    .side-btn {
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      color: var(--muted);
+      border: 1px solid transparent;
+      padding: 9px 12px;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      margin-bottom: 4px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .side-btn:hover { background: var(--surface-2); color: var(--text); }
+    .side-btn.active {
+      background: rgba(14, 165, 233, 0.14);
+      border-color: rgba(14, 165, 233, 0.35);
+      color: #38bdf8;
+    }
+
+    .dash-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .dash-header h2 { margin: 0; font-size: 1.45rem; }
+    .dash-header p { margin: 2px 0 0 0; color: var(--muted); font-size: 0.88rem; }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 15px 17px;
+    }
+    .kpi-card small { color: var(--muted); font-size: 0.76rem; text-transform: uppercase; letter-spacing: 0.05em; }
+    .kpi-card strong { display: block; font-size: 1.5rem; margin-top: 5px; color: #38bdf8; }
+
+    .dash-grid {
+      display: grid;
+      grid-template-columns: 350px 1fr;
       gap: 18px;
       align-items: start;
     }
-    @media (max-width: 960px) {
-      .layout { grid-template-columns: 1fr; }
+    @media (max-width: 1100px) {
+      .dash-grid { grid-template-columns: 1fr; }
     }
     .card {
       background: var(--surface);
@@ -112,280 +487,371 @@
       padding: 18px;
       margin-bottom: 18px;
     }
-    .card h2 {
-      margin: 0 0 14px 0;
-      font-size: 1.05rem;
-      color: var(--text);
+    .card h3 {
+      margin: 0 0 13px 0;
+      font-size: 1.02rem;
       border-bottom: 1px solid var(--border);
       padding-bottom: 8px;
     }
-    .field {
-      margin-bottom: 11px;
-    }
-    label {
-      display: block;
-      font-size: 0.82rem;
-      color: var(--muted);
-      margin-bottom: 4px;
-    }
-    input, select {
-      width: 100%;
-      padding: 9px 11px;
-      border-radius: 7px;
-      border: 1px solid var(--border);
-      background: var(--surface-2);
-      color: var(--text);
-      font-size: 0.92rem;
-      outline: none;
-    }
-    input:focus, select:focus {
-      border-color: var(--accent);
-    }
-    button {
-      cursor: pointer;
-      border: none;
-      border-radius: 7px;
-      padding: 9px 14px;
-      font-size: 0.88rem;
-      font-weight: 600;
-      transition: opacity 0.15s, transform 0.05s;
-    }
-    button:active { transform: translateY(1px); }
-    .btn-primary { background: var(--accent-dark); color: #fff; }
-    .btn-primary:hover { background: #0369a1; }
-    .btn-secondary { background: var(--surface-2); color: var(--text); border: 1px solid var(--border); }
-    .btn-secondary:hover { border-color: var(--accent); }
-    .btn-success { background: #16a34a; color: #fff; }
-    .btn-danger { background: rgba(239, 68, 68, 0.18); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.4); padding: 5px 9px; font-size: 0.78rem; }
-    .btn-sm { padding: 5px 10px; font-size: 0.78rem; }
     .toolbar {
       display: flex;
       flex-wrap: wrap;
       gap: 10px;
       margin-bottom: 14px;
-      align-items: center;
     }
     .toolbar input { flex: 1 1 200px; }
-    .toolbar select { width: auto; min-width: 150px; }
+    .toolbar select { width: auto; min-width: 145px; }
     .table-wrap {
       overflow-x: auto;
       border: 1px solid var(--border);
-      border-radius: 8px;
+      border-radius: 9px;
     }
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 0.88rem;
-    }
+    table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
     th {
       background: var(--surface-2);
-      color: var(--accent);
+      color: #38bdf8;
       text-align: left;
-      padding: 10px 12px;
+      padding: 10px 11px;
       border-bottom: 1px solid var(--border);
       white-space: nowrap;
     }
     td {
-      padding: 9px 12px;
-      border-bottom: 1px solid rgba(51, 65, 85, 0.55);
+      padding: 9px 11px;
+      border-bottom: 1px solid rgba(40, 53, 72, 0.7);
       vertical-align: middle;
     }
     tr:hover td { background: rgba(56, 189, 248, 0.05); }
     .mono { font-family: "Consolas", monospace; }
-    .toast {
-      padding: 10px 14px;
-      border-radius: 8px;
-      margin-bottom: 16px;
-      font-size: 0.9rem;
-      display: none;
-    }
-    .toast.show { display: block; }
-    .toast.ok { background: rgba(34, 197, 94, 0.16); border: 1px solid rgba(34, 197, 94, 0.45); color: #86efac; }
-    .toast.err { background: rgba(239, 68, 68, 0.16); border: 1px solid rgba(239, 68, 68, 0.45); color: #fca5a5; }
     .detail-box {
       background: var(--surface-2);
       border: 1px solid var(--border);
-      border-radius: 8px;
+      border-radius: 9px;
       padding: 12px 14px;
       margin-top: 10px;
-      font-size: 0.88rem;
+      font-size: 0.86rem;
     }
     .detail-box p { margin: 4px 0; }
-    .history-list {
-      margin: 6px 0 0 0;
-      padding-left: 18px;
-      color: var(--muted);
+    .history-list { margin: 6px 0 0 0; padding-left: 18px; color: var(--muted); font-size: 0.82rem; }
+    .bar-track {
+      height: 8px;
+      background: var(--surface-3);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 5px;
+    }
+    .bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--primary), var(--indigo));
+      border-radius: 999px;
+    }
+    .audit-item {
+      padding: 8px 10px;
+      border-left: 3px solid var(--primary);
+      background: var(--surface-2);
+      border-radius: 0 7px 7px 0;
+      margin-bottom: 8px;
       font-size: 0.83rem;
     }
-    a.link-btn {
-      text-decoration: none;
-      display: inline-flex;
-      align-items: center;
-      padding: 8px 12px;
-      border-radius: 7px;
-      background: var(--surface-2);
-      color: var(--accent);
-      border: 1px solid var(--border);
-      font-size: 0.84rem;
-      font-weight: 600;
-    }
-    a.link-btn:hover { border-color: var(--accent); }
+    .audit-item small { color: var(--muted); display: block; font-size: 0.75rem; }
   </style>
 </head>
 <body>
-  <header>
-    <div class="brand">
-      <h1>Employee Record Management System <span class="pill">ERMS v1.0</span></h1>
-      <p>Topic 6 Live Interactive Model &bull; Add, Display, Search by Employee ID &amp; Update Salary</p>
-    </div>
-    <div class="header-actions">
-      <button class="btn-secondary" id="seedBtn">Reset Sample Data</button>
-      <button class="btn-secondary" id="exportBtn">Export JSON</button>
-      <a class="link-btn" href="https://github.com/kiran-ap04/employee-record-management-system" target="_blank" rel="noopener">GitHub Repo</a>
+  <header class="navbar">
+    <div class="nav-inner">
+      <div class="brand" onclick="navigate('home')">
+        <div class="logo-mark">VH</div>
+        <div>
+          <span class="brand-name">VertexHR</span>
+          <span class="brand-sub">Employee Record Management System</span>
+        </div>
+      </div>
+
+      <nav class="nav-links" id="navLinks">
+        <button class="nav-btn active" data-nav="home" onclick="navigate('home')">Home</button>
+        <button class="nav-btn" data-nav="dashboard" onclick="navigate('dashboard')">Dashboard</button>
+        <button class="nav-btn" data-nav="login" id="navLoginBtn" onclick="navigate('login')">Login</button>
+        <span class="user-chip" id="navUserChip" style="display:none;">
+          <span class="dot-online"></span>
+          <span id="navUserName">Admin</span>
+        </span>
+        <button class="nav-btn" id="navLogoutBtn" style="display:none;" onclick="logout()">Sign Out</button>
+        <button class="nav-cta" id="navPortalBtn" onclick="openPortal()">HR Portal &rarr;</button>
+      </nav>
     </div>
   </header>
 
-  <main>
-    <div id="toast" class="toast"></div>
+  <div id="toast" class="toast"></div>
 
-    <section class="stats-grid">
-      <div class="stat-card">
-        <div class="stat-label">Total Employees</div>
-        <div class="stat-value" id="statCount">0</div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-label">Departments</div>
-        <div class="stat-value" id="statDepts">0</div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-label">Total Payroll</div>
-        <div class="stat-value" id="statPayroll">0.00</div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-label">Average Salary</div>
-        <div class="stat-value" id="statAvg">0.00</div>
-      </div>
-    </section>
-
-    <div class="layout">
+  <!-- ==================== HOME VIEW ==================== -->
+  <section id="view-home" class="view active">
+    <div class="hero">
       <div>
-        <section class="card">
-          <h2>1. Add Employee Details</h2>
-          <form id="addForm">
-            <div class="field">
-              <label for="empId">Employee ID (e.g., EMP106)</label>
-              <input id="empId" required placeholder="EMP106" />
-            </div>
-            <div class="field">
-              <label for="empName">Full Name</label>
-              <input id="empName" required placeholder="Divya Menon" />
-            </div>
-            <div class="field">
-              <label for="empDept">Department</label>
-              <input id="empDept" required placeholder="Engineering" />
-            </div>
-            <div class="field">
-              <label for="empDesig">Designation</label>
-              <input id="empDesig" required placeholder="QA Automation Lead" />
-            </div>
-            <div class="field">
-              <label for="empSalary">Salary (INR)</label>
-              <input id="empSalary" type="number" step="0.01" min="1" required placeholder="84000" />
-            </div>
-            <div class="field">
-              <label for="empEmail">Email Address</label>
-              <input id="empEmail" type="email" required placeholder="divya.menon@company.com" />
-            </div>
-            <button type="submit" class="btn-primary" style="width:100%;">Add Employee Record</button>
-          </form>
-        </section>
-
-        <section class="card">
-          <h2>3. Search by Employee ID</h2>
-          <div style="display:flex;gap:8px;">
-            <input id="searchIdInput" placeholder="Enter ID (e.g., EMP103)" />
-            <button type="button" class="btn-primary" id="searchIdBtn">Search</button>
-          </div>
-          <div id="searchResult"></div>
-        </section>
-
-        <section class="card">
-          <h2>4. Update Employee Salary</h2>
-          <form id="salaryForm">
-            <div class="field">
-              <label for="updId">Employee ID</label>
-              <input id="updId" required placeholder="EMP103" />
-            </div>
-            <div class="field">
-              <label for="updSalary">New Salary (INR)</label>
-              <input id="updSalary" type="number" step="0.01" min="1" required placeholder="96500" />
-            </div>
-            <div class="field">
-              <label for="updReason">Revision Reason</label>
-              <input id="updReason" placeholder="Annual performance revision" />
-            </div>
-            <button type="submit" class="btn-success" style="width:100%;">Update Salary &amp; Log Audit</button>
-          </form>
-        </section>
+        <span class="hero-badge">Enterprise Workforce Platform &bull; ERMS v1.0</span>
+        <h1>Modern <span>Employee Records</span> &amp; Payroll Operations in One Portal.</h1>
+        <p>
+          VertexHR streamlines employee onboarding, centralized directory search by Employee ID, audited salary revisions, and real-time department payroll analytics for growing engineering and operations teams.
+        </p>
+        <div class="hero-actions">
+          <button class="btn btn-primary" onclick="openPortal()">Launch HR Dashboard</button>
+          <button class="btn btn-outline" onclick="navigate('login')">Sign In to Account</button>
+          <a class="btn btn-outline" href="https://github.com/kiran-ap04/employee-record-management-system" target="_blank" rel="noopener">View Source on GitHub</a>
+        </div>
+        <div class="trust-row">
+          <div class="trust-item"><strong id="homeEmpCount">5+</strong><span>Managed Employee Profiles</span></div>
+          <div class="trust-item"><strong>100%</strong><span>Salary Revision Audit Trail</span></div>
+          <div class="trust-item"><strong>4 Depts</strong><span>Real-Time Payroll Rollups</span></div>
+        </div>
       </div>
 
-      <div>
-        <section class="card">
-          <h2>2. Employee Records Directory</h2>
-          <div class="toolbar">
-            <input id="filterQuery" placeholder="Filter by ID, name, or designation..." />
-            <select id="deptFilter">
-              <option value="">All Departments</option>
-            </select>
-            <select id="sortBy">
-              <option value="emp_id">Sort: Employee ID</option>
-              <option value="name">Sort: Name</option>
-              <option value="department">Sort: Department</option>
-              <option value="salary">Sort: Highest Salary</option>
-            </select>
-          </div>
-          <div class="table-wrap">
-            <table>
-              <thead>
-                <tr>
-                  <th>ID</th>
-                  <th>Name</th>
-                  <th>Department</th>
-                  <th>Designation</th>
-                  <th>Salary (INR)</th>
-                  <th>Email</th>
-                  <th>Actions</th>
-                </tr>
-              </thead>
-              <tbody id="recordsBody"></tbody>
-            </table>
-          </div>
-        </section>
-
-        <section class="card">
-          <h2>5. Department Payroll Summary</h2>
-          <div class="table-wrap">
-            <table>
-              <thead>
-                <tr>
-                  <th>Department</th>
-                  <th>Headcount</th>
-                  <th>Total Payroll (INR)</th>
-                  <th>Average Salary (INR)</th>
-                </tr>
-              </thead>
-              <tbody id="deptBody"></tbody>
-            </table>
-          </div>
-        </section>
+      <div class="hero-preview">
+        <div class="preview-head">
+          <span>VertexHR Live Console Preview</span>
+          <span style="color:#4ade80;">&#9679; System Operational</span>
+        </div>
+        <div class="preview-kpis">
+          <div class="pkpi"><small>Active Employees</small><strong id="prevCount">5</strong></div>
+          <div class="pkpi"><small>Monthly Payroll Base</small><strong id="prevPayroll">424,000.00</strong></div>
+        </div>
+        <div class="preview-list" id="homePreviewRows"></div>
       </div>
     </div>
-  </main>
+
+    <div class="section">
+      <div class="section-title">
+        <h2>Everything Your HR &amp; Payroll Team Needs</h2>
+        <p>Built on validated data models, persistent storage, and transparent compensation tracking.</p>
+      </div>
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon">01</div>
+          <h3>Employee Onboarding</h3>
+          <p>Register employee details with enforced ID patterns, unique ID checks, email validation, and positive salary rules.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">02</div>
+          <h3>Directory &amp; Sorting</h3>
+          <p>Browse all workforce records in a filterable, sortable directory across Engineering, Finance, HR, and Product.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">03</div>
+          <h3>Instant ID Search</h3>
+          <p>Look up any employee by Employee ID to inspect designation, contact info, timestamps, and full pay history.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">04</div>
+          <h3>Audited Salary Updates</h3>
+          <p>Revise salaries with promotion or appraisal notes while preserving every previous salary change in an immutable log.</p>
+        </div>
+      </div>
+    </div>
+
+    <footer class="footer">
+      VertexHR &mdash; Employee Record Management System (Topic 6) &bull; Built by Kiran A P &amp; Team &bull;
+      <a href="https://github.com/kiran-ap04/employee-record-management-system" style="color:#38bdf8;" target="_blank" rel="noopener">GitHub Repository</a>
+    </footer>
+  </section>
+
+  <!-- ==================== LOGIN VIEW ==================== -->
+  <section id="view-login" class="view">
+    <div class="login-wrap">
+      <div class="login-card">
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px;">
+          <div class="logo-mark">VH</div>
+          <div>
+            <strong style="font-size:1.05rem;">VertexHR Portal</strong>
+            <span style="display:block;font-size:0.75rem;color:var(--muted);">Authorized HR &amp; Admin Access</span>
+          </div>
+        </div>
+        <h2>Sign in to your account</h2>
+        <p class="sub">Access the Employee Record Management Dashboard.</p>
+
+        <div class="demo-creds">
+          <div style="margin-bottom:6px;"><strong>Demo HR Admin Credentials:</strong></div>
+          <div>Email: <code>admin@vertexhr.com</code> &nbsp;|&nbsp; Password: <code>erms2026</code></div>
+          <button type="button" class="btn btn-outline btn-sm" style="margin-top:9px;width:100%;" id="fillDemoBtn">
+            1-Click Fill Demo Credentials
+          </button>
+        </div>
+
+        <div id="loginError" class="login-err"></div>
+
+        <form id="loginForm">
+          <div class="field">
+            <label for="loginEmail">Work Email</label>
+            <input id="loginEmail" type="email" required placeholder="admin@vertexhr.com" />
+          </div>
+          <div class="field">
+            <label for="loginPassword">Password</label>
+            <input id="loginPassword" type="password" required placeholder="Enter password" />
+          </div>
+          <div class="field">
+            <label for="loginRole">Workspace Role</label>
+            <select id="loginRole">
+              <option value="HR Administrator">HR Administrator</option>
+              <option value="Payroll Manager">Payroll Manager</option>
+              <option value="People Operations Lead">People Operations Lead</option>
+            </select>
+          </div>
+          <button type="submit" class="btn btn-primary" style="width:100%;margin-top:6px;">Sign In to Dashboard</button>
+        </form>
+        <p style="text-align:center;margin:14px 0 0 0;font-size:0.84rem;color:var(--muted);">
+          <a href="#home" onclick="navigate('home');return false;" style="color:#38bdf8;">&larr; Back to Home</a>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== DASHBOARD VIEW ==================== -->
+  <section id="view-dashboard" class="view">
+    <div class="dash-shell">
+      <aside class="sidebar">
+        <div class="side-title">Workspace</div>
+        <button class="side-btn active" data-tab="overview" onclick="switchDashTab('overview')">Overview &amp; Directory</button>
+        <button class="side-btn" data-tab="payroll" onclick="switchDashTab('payroll')">Department Payroll</button>
+        <button class="side-btn" data-tab="audit" onclick="switchDashTab('audit')">Activity Audit Log</button>
+        <div class="side-title" style="margin-top:12px;">Actions</div>
+        <button class="side-btn" id="seedBtn">Reset Sample Data</button>
+        <button class="side-btn" id="exportBtn">Export JSON</button>
+        <button class="side-btn" onclick="logout()" style="color:#fca5a5;">Sign Out</button>
+      </aside>
+
+      <div>
+        <div class="dash-header">
+          <div>
+            <h2>HR &amp; Payroll Dashboard</h2>
+            <p id="welcomeLine">Signed in as Kiran A P (HR Administrator)</p>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button class="btn btn-outline btn-sm" onclick="navigate('home')">View Public Home</button>
+            <a class="btn btn-outline btn-sm" href="https://github.com/kiran-ap04/employee-record-management-system" target="_blank" rel="noopener">GitHub Repo</a>
+          </div>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi-card"><small>Total Employees</small><strong id="statCount">0</strong></div>
+          <div class="kpi-card"><small>Departments</small><strong id="statDepts">0</strong></div>
+          <div class="kpi-card"><small>Total Payroll</small><strong id="statPayroll">0.00</strong></div>
+          <div class="kpi-card"><small>Average Salary</small><strong id="statAvg">0.00</strong></div>
+        </div>
+
+        <!-- TAB: OVERVIEW & DIRECTORY -->
+        <div id="tab-overview" class="dash-tab">
+          <div class="dash-grid">
+            <div>
+              <section class="card">
+                <h3>1. Add Employee Details</h3>
+                <form id="addForm">
+                  <div class="field"><label for="empId">Employee ID (e.g., EMP106)</label><input id="empId" required placeholder="EMP106" /></div>
+                  <div class="field"><label for="empName">Full Name</label><input id="empName" required placeholder="Divya Menon" /></div>
+                  <div class="field"><label for="empDept">Department</label><input id="empDept" required placeholder="Engineering" /></div>
+                  <div class="field"><label for="empDesig">Designation</label><input id="empDesig" required placeholder="QA Automation Lead" /></div>
+                  <div class="field"><label for="empSalary">Salary (INR)</label><input id="empSalary" type="number" step="0.01" min="1" required placeholder="84000" /></div>
+                  <div class="field"><label for="empEmail">Email Address</label><input id="empEmail" type="email" required placeholder="divya.menon@company.com" /></div>
+                  <button type="submit" class="btn btn-primary" style="width:100%;">Add Employee Record</button>
+                </form>
+              </section>
+
+              <section class="card">
+                <h3>3. Search by Employee ID</h3>
+                <div style="display:flex;gap:8px;">
+                  <input id="searchIdInput" placeholder="Enter ID (e.g., EMP103)" />
+                  <button type="button" class="btn btn-primary" id="searchIdBtn">Search</button>
+                </div>
+                <div id="searchResult"></div>
+              </section>
+
+              <section class="card">
+                <h3>4. Update Employee Salary</h3>
+                <form id="salaryForm">
+                  <div class="field"><label for="updId">Employee ID</label><input id="updId" required placeholder="EMP103" /></div>
+                  <div class="field"><label for="updSalary">New Salary (INR)</label><input id="updSalary" type="number" step="0.01" min="1" required placeholder="96500" /></div>
+                  <div class="field"><label for="updReason">Revision Reason</label><input id="updReason" placeholder="Annual performance revision" /></div>
+                  <button type="submit" class="btn btn-success" style="width:100%;">Update Salary &amp; Log Audit</button>
+                </form>
+              </section>
+            </div>
+
+            <div>
+              <section class="card">
+                <h3>2. Employee Records Directory</h3>
+                <div class="toolbar">
+                  <input id="filterQuery" placeholder="Filter by ID, name, or designation..." />
+                  <select id="deptFilter"><option value="">All Departments</option></select>
+                  <select id="sortBy">
+                    <option value="emp_id">Sort: Employee ID</option>
+                    <option value="name">Sort: Name</option>
+                    <option value="department">Sort: Department</option>
+                    <option value="salary">Sort: Highest Salary</option>
+                  </select>
+                </div>
+                <div class="table-wrap">
+                  <table>
+                    <thead>
+                      <tr>
+                        <th>ID</th>
+                        <th>Name</th>
+                        <th>Department</th>
+                        <th>Designation</th>
+                        <th>Salary (INR)</th>
+                        <th>Email</th>
+                        <th>Actions</th>
+                      </tr>
+                    </thead>
+                    <tbody id="recordsBody"></tbody>
+                  </table>
+                </div>
+              </section>
+
+              <section class="card">
+                <h3>5. Department Payroll Summary</h3>
+                <div class="table-wrap">
+                  <table>
+                    <thead>
+                      <tr>
+                        <th>Department</th>
+                        <th>Headcount</th>
+                        <th>Total Payroll (INR)</th>
+                        <th>Average Salary (INR)</th>
+                      </tr>
+                    </thead>
+                    <tbody id="deptBody"></tbody>
+                  </table>
+                </div>
+              </section>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB: PAYROLL BREAKDOWN -->
+        <div id="tab-payroll" class="dash-tab" style="display:none;">
+          <section class="card">
+            <h3>Department Budget Allocation</h3>
+            <div id="payrollBars"></div>
+          </section>
+        </div>
+
+        <!-- TAB: AUDIT LOG -->
+        <div id="tab-audit" class="dash-tab" style="display:none;">
+          <section class="card">
+            <h3>System Activity &amp; Compensation Audit Log</h3>
+            <div id="auditLogList"></div>
+          </section>
+        </div>
+      </div>
+    </div>
+  </section>
 
   <script>
     const STORAGE_KEY = "erms_records_v1";
+    const AUTH_KEY = "erms_session_v1";
+    const AUDIT_KEY = "erms_audit_v1";
     const EMP_ID_RE = /^[A-Za-z0-9_-]{2,20}$/;
     const EMAIL_RE = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
+
+    const VALID_USERS = {
+      "admin@vertexhr.com": { pass: "erms2026", name: "Kiran A P" },
+      "hr@vertexhr.com": { pass: "erms2026", name: "Ananya Rao" }
+    };
 
     const SAMPLE_DATA = [
       { emp_id: "EMP101", name: "Aarav Sharma", department: "Engineering", designation: "Senior Software Engineer", salary: 95000, email: "aarav.sharma@company.com" },
@@ -420,15 +886,33 @@
         if (!raw) return seedRecords();
         const parsed = JSON.parse(raw);
         return Array.isArray(parsed) && parsed.length ? parsed : seedRecords();
-      } catch {
-        return seedRecords();
-      }
+      } catch { return seedRecords(); }
+    }
+
+    function loadAudit() {
+      try {
+        const raw = localStorage.getItem(AUDIT_KEY);
+        return raw ? JSON.parse(raw) : [
+          { ts: nowUtc(), event: "SYSTEM_INIT", detail: "Seeded initial 5 employee records." }
+        ];
+      } catch { return []; }
+    }
+
+    function getSession() {
+      try {
+        const raw = localStorage.getItem(AUTH_KEY);
+        return raw ? JSON.parse(raw) : null;
+      } catch { return null; }
     }
 
     let records = loadRecords();
+    let auditLogs = loadAudit();
 
-    function saveRecords() {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(records));
+    function saveRecords() { localStorage.setItem(STORAGE_KEY, JSON.stringify(records)); }
+    function logAudit(event, detail) {
+      auditLogs.unshift({ ts: nowUtc(), event, detail });
+      if (auditLogs.length > 40) auditLogs.pop();
+      localStorage.setItem(AUDIT_KEY, JSON.stringify(auditLogs));
     }
 
     function showToast(msg, ok = true) {
@@ -436,7 +920,72 @@
       el.textContent = msg;
       el.className = "toast show " + (ok ? "ok" : "err");
       clearTimeout(showToast._t);
-      showToast._t = setTimeout(() => { el.className = "toast"; }, 4500);
+      showToast._t = setTimeout(() => { el.className = "toast"; }, 4200);
+    }
+
+    function updateNavState() {
+      const sess = getSession();
+      const loggedIn = Boolean(sess);
+      document.getElementById("navLoginBtn").style.display = loggedIn ? "none" : "inline-block";
+      document.getElementById("navLogoutBtn").style.display = loggedIn ? "inline-block" : "none";
+      document.getElementById("navUserChip").style.display = loggedIn ? "inline-flex" : "none";
+      document.getElementById("navPortalBtn").textContent = loggedIn ? "Dashboard" : "HR Portal →";
+      if (sess) {
+        document.getElementById("navUserName").textContent = `${sess.name} (${sess.role})`;
+        document.getElementById("welcomeLine").textContent = `Signed in as ${sess.name} • ${sess.role} (${sess.email})`;
+      }
+    }
+
+    function navigate(view) {
+      const sess = getSession();
+      if (view === "dashboard" && !sess) {
+        showToast("Please sign in to access the HR Dashboard.", false);
+        view = "login";
+      }
+      document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
+      document.getElementById(`view-${view}`).classList.add("active");
+      document.querySelectorAll(".nav-btn[data-nav]").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.nav === view);
+      });
+      if (location.hash !== `#${view}`) history.replaceState(null, "", `#${view}`);
+      updateNavState();
+      renderHomePreview();
+      if (view === "dashboard") renderAll();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    window.openPortal = function() {
+      navigate(getSession() ? "dashboard" : "login");
+    };
+
+    window.logout = function() {
+      const sess = getSession();
+      if (sess) logAudit("LOGOUT", `${sess.email} signed out.`);
+      localStorage.removeItem(AUTH_KEY);
+      updateNavState();
+      showToast("Signed out safely.");
+      navigate("home");
+    };
+
+    window.switchDashTab = function(tab) {
+      document.querySelectorAll(".dash-tab").forEach(el => { el.style.display = "none"; });
+      document.getElementById(`tab-${tab}`).style.display = "block";
+      document.querySelectorAll(".side-btn[data-tab]").forEach(b => {
+        b.classList.toggle("active", b.dataset.tab === tab);
+      });
+      renderAll();
+    };
+
+    function renderHomePreview() {
+      const totalPayroll = records.reduce((s, r) => s + r.salary, 0);
+      document.getElementById("homeEmpCount").textContent = records.length;
+      document.getElementById("prevCount").textContent = records.length;
+      document.getElementById("prevPayroll").textContent = fmtMoney(totalPayroll);
+      document.getElementById("homePreviewRows").innerHTML = records.slice(0, 4).map(r => `
+        <div class="preview-row">
+          <span><strong class="mono" style="color:#38bdf8;">${escapeHtml(r.emp_id)}</strong> &bull; ${escapeHtml(r.name)}</span>
+          <span class="mono">${fmtMoney(r.salary)}</span>
+        </div>`).join("");
     }
 
     function renderDetail(emp) {
@@ -468,19 +1017,15 @@
       const deptVal = document.getElementById("deptFilter").value;
       const sortBy = document.getElementById("sortBy").value;
 
-      // Update department filter options
       const depts = [...new Set(records.map(r => r.department))].sort();
       const deptSelect = document.getElementById("deptFilter");
       deptSelect.innerHTML = '<option value="">All Departments</option>' +
         depts.map(d => `<option value="${escapeHtml(d)}" ${d === deptVal ? "selected" : ""}>${escapeHtml(d)}</option>`).join("");
 
-      // Filter & sort
       let view = records.filter(r => {
         if (deptVal && r.department !== deptVal) return false;
         if (!q) return true;
-        return r.emp_id.toLowerCase().includes(q) ||
-               r.name.toLowerCase().includes(q) ||
-               r.designation.toLowerCase().includes(q);
+        return r.emp_id.toLowerCase().includes(q) || r.name.toLowerCase().includes(q) || r.designation.toLowerCase().includes(q);
       });
 
       const sorters = {
@@ -491,8 +1036,7 @@
       };
       view.sort(sorters[sortBy] || sorters.emp_id);
 
-      const tbody = document.getElementById("recordsBody");
-      tbody.innerHTML = view.length ? view.map(r => `
+      document.getElementById("recordsBody").innerHTML = view.length ? view.map(r => `
         <tr>
           <td class="mono">${escapeHtml(r.emp_id)}</td>
           <td>${escapeHtml(r.name)}</td>
@@ -501,12 +1045,11 @@
           <td class="mono">${fmtMoney(r.salary)}</td>
           <td>${escapeHtml(r.email)}</td>
           <td style="white-space:nowrap;">
-            <button class="btn-secondary btn-sm" onclick="inspectEmp('${escapeHtml(r.emp_id)}')">Inspect</button>
-            <button class="btn-danger" onclick="deleteEmp('${escapeHtml(r.emp_id)}')">Delete</button>
+            <button class="btn btn-outline btn-sm" onclick="inspectEmp('${escapeHtml(r.emp_id)}')">Inspect</button>
+            <button class="btn btn-danger" onclick="deleteEmp('${escapeHtml(r.emp_id)}')">Delete</button>
           </td>
         </tr>`).join("") : '<tr><td colspan="7" style="text-align:center;color:var(--muted);padding:18px;">No matching employee records.</td></tr>';
 
-      // Stats & department summary
       const totalPayroll = records.reduce((s, r) => s + r.salary, 0);
       document.getElementById("statCount").textContent = records.length;
       document.getElementById("statDepts").textContent = depts.length;
@@ -518,16 +1061,36 @@
         if (!deptMap[r.department]) deptMap[r.department] = [];
         deptMap[r.department].push(r.salary);
       }
-      document.getElementById("deptBody").innerHTML = Object.keys(deptMap).sort().map(d => {
+      const deptRows = Object.keys(deptMap).sort().map(d => {
         const list = deptMap[d];
         const sum = list.reduce((a, b) => a + b, 0);
-        return `<tr>
-          <td>${escapeHtml(d)}</td>
-          <td class="mono">${list.length}</td>
-          <td class="mono">${fmtMoney(sum)}</td>
-          <td class="mono">${fmtMoney(sum / list.length)}</td>
-        </tr>`;
+        return { dept: d, hc: list.length, sum, avg: sum / list.length };
+      });
+
+      document.getElementById("deptBody").innerHTML = deptRows.map(r => `
+        <tr>
+          <td>${escapeHtml(r.dept)}</td>
+          <td class="mono">${r.hc}</td>
+          <td class="mono">${fmtMoney(r.sum)}</td>
+          <td class="mono">${fmtMoney(r.avg)}</td>
+        </tr>`).join("");
+
+      document.getElementById("payrollBars").innerHTML = deptRows.map(r => {
+        const pct = totalPayroll ? Math.round((r.sum / totalPayroll) * 100) : 0;
+        return `<div style="margin-bottom:14px;">
+          <div style="display:flex;justify-content:space-between;font-size:0.88rem;">
+            <strong>${escapeHtml(r.dept)} (${r.hc} staff)</strong>
+            <span class="mono">${fmtMoney(r.sum)} INR (${pct}%)</span>
+          </div>
+          <div class="bar-track"><div class="bar-fill" style="width:${pct}%;"></div></div>
+        </div>`;
       }).join("");
+
+      document.getElementById("auditLogList").innerHTML = auditLogs.map(a => `
+        <div class="audit-item">
+          <strong>${escapeHtml(a.event)}</strong> &mdash; ${escapeHtml(a.detail)}
+          <small>${escapeHtml(a.ts)}</small>
+        </div>`).join("");
     }
 
     window.inspectEmp = function(empId) {
@@ -540,10 +1103,41 @@
     window.deleteEmp = function(empId) {
       records = records.filter(r => r.emp_id !== empId);
       saveRecords();
+      logAudit("DELETE_EMPLOYEE", `Removed employee ${empId}.`);
       renderAll();
+      renderHomePreview();
       showToast(`Deleted employee ${empId}.`);
     };
 
+    // Login handlers
+    document.getElementById("fillDemoBtn").addEventListener("click", () => {
+      document.getElementById("loginEmail").value = "admin@vertexhr.com";
+      document.getElementById("loginPassword").value = "erms2026";
+      document.getElementById("loginError").style.display = "none";
+    });
+
+    document.getElementById("loginForm").addEventListener("submit", e => {
+      e.preventDefault();
+      const email = document.getElementById("loginEmail").value.trim().toLowerCase();
+      const pass = document.getElementById("loginPassword").value;
+      const role = document.getElementById("loginRole").value;
+      const errBox = document.getElementById("loginError");
+
+      const account = VALID_USERS[email];
+      if (!account || account.pass !== pass) {
+        errBox.textContent = "Invalid work email or password. Use Demo Credentials (admin@vertexhr.com / erms2026).";
+        errBox.style.display = "block";
+        return;
+      }
+
+      errBox.style.display = "none";
+      localStorage.setItem(AUTH_KEY, JSON.stringify({ email, name: account.name, role, signedInAt: nowUtc() }));
+      logAudit("LOGIN", `${account.name} (${role}) signed in.`);
+      showToast(`Welcome back, ${account.name}!`);
+      navigate("dashboard");
+    });
+
+    // CRUD forms
     document.getElementById("addForm").addEventListener("submit", e => {
       e.preventDefault();
       const emp_id = document.getElementById("empId").value.trim().toUpperCase();
@@ -563,7 +1157,9 @@
       const emp = { emp_id, name, department, designation, salary, email, created_at: ts, updated_at: ts, salary_history: [] };
       records.push(emp);
       saveRecords();
+      logAudit("ADD_EMPLOYEE", `Added ${emp_id} (${name}, ${department}) @ ${fmtMoney(salary)} INR.`);
       renderAll();
+      renderHomePreview();
       renderDetail(emp);
       e.target.reset();
       showToast(`Added employee '${name}' (${emp_id}).`);
@@ -587,11 +1183,14 @@
       if (!(newSal > 0)) return showToast("New salary must be greater than zero.", false);
 
       const ts = nowUtc();
-      emp.salary_history.push({ previous_salary: emp.salary, new_salary: newSal, changed_at: ts, reason });
+      const oldSal = emp.salary;
+      emp.salary_history.push({ previous_salary: oldSal, new_salary: newSal, changed_at: ts, reason });
       emp.salary = newSal;
       emp.updated_at = ts;
       saveRecords();
+      logAudit("UPDATE_SALARY", `${emp.emp_id}: ${fmtMoney(oldSal)} -> ${fmtMoney(newSal)} INR (${reason}).`);
       renderAll();
+      renderHomePreview();
       renderDetail(emp);
       e.target.reset();
       showToast(`Updated salary for ${emp.emp_id} (${emp.name}) to ${fmtMoney(newSal)}.`);
@@ -604,7 +1203,9 @@
     document.getElementById("seedBtn").addEventListener("click", () => {
       records = seedRecords();
       document.getElementById("searchResult").innerHTML = "";
+      logAudit("RESET_SAMPLE", "Restored 5 default sample employee records.");
       renderAll();
+      renderHomePreview();
       showToast("Reset to 5 sample employee records.");
     });
 
@@ -616,9 +1217,15 @@
       a.download = "employees.json";
       a.click();
       URL.revokeObjectURL(url);
+      logAudit("EXPORT_JSON", `Exported ${records.length} records to employees.json.`);
     });
 
-    renderAll();
+    // Initial boot
+    const hashView = location.hash.replace("#", "");
+    const initial = ["home", "login", "dashboard"].includes(hashView) ? hashView : "home";
+    updateNavState();
+    renderHomePreview();
+    navigate(initial);
   </script>
 </body>
 </html>
