@@ -16,10 +16,10 @@ A command-line application built in Python for managing employee records, suppor
 
 ## Team Members
 
-- **Kiran A P (`kiran-ap04`)** — Repository Architecture, Data Model & GitHub Integration
-- **Ananya Rao** — JSON Persistence, `.gitignore` & Core Service Layer
-- **Rohan Kulkarni** — Interactive CLI Interface & Input Validation Hotfixes
-- **Priya Nair** — Automated Unit Testing, Documentation & Rebase Verification
+- **Kiran S P** — Repository Architecture, Data Model & GitHub Integration
+- **M P UJWAL** — JSON Persistence, `.gitignore` & Core Service Layer
+- **KARUNA SAI** — Interactive CLI Interface & Input Validation Hotfixes
+- **MUNIYAPPAN P** — Automated Unit Testing, Documentation & Rebase Verification
 
 ## Quick Start
 
